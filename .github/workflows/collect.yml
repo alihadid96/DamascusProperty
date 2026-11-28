@@ -1,0 +1,74 @@
+name: Collect properties
+
+# Keeps the feed fresh: one long job collects every 20 minutes for ~5.5 hours,
+# publishes to the `data` branch after each pass, then starts the next run of
+# itself. The hourly cron only restarts the chain if it ever stops.
+on:
+  schedule:
+    - cron: "11 * * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Run every source now, ignoring intervals"
+        type: boolean
+        default: false
+  push:
+    branches: [ main ]
+    paths: [ "collector/**", "shared/**", "scripts/collect-loop.sh", ".github/workflows/collect.yml" ]
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  test:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: collector/requirements.txt
+      - run: pip install -q -r collector/requirements.txt
+      - working-directory: collector
+        run: python -m pytest -q tests -p no:warnings
+      - name: Start a collector loop (queues behind a running one)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/actions/workflows/collect.yml/dispatches" -f ref=main -f "inputs[force]=true"
+
+  collect:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    concurrency:
+      group: collector
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: collector/requirements.txt
+      - run: pip install -q -r collector/requirements.txt
+      - name: Collect every 20 minutes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FORCE: ${{ inputs.force || 'false' }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+        run: |
+          git config user.name "dpi-collector"; git config user.email "actions@users.noreply.github.com"
+          ./scripts/collect-loop.sh
+      - name: Start the next loop
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X POST "repos/${{ github.repository }}/actions/workflows/collect.yml/dispatches" -f ref=main || true
+          gh api -X PUT "repos/${{ github.repository }}/actions/workflows/collect.yml/enable" || true

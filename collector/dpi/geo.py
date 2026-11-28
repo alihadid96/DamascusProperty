@@ -18,6 +18,7 @@ from .normalize import has_arabic, normalize
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 GEO_PATH = os.path.join(ROOT, "shared", "geo.json")
 ADDITIONS_PATH = os.path.join(ROOT, "admin", "geo_additions.json")
+VERIFIED_PATH = os.path.join(ROOT, "shared", "geo_verified.json")
 
 CONTEXT = re.compile(r"(في|فى|منطقه|منطقة|حي|بلده|بلدة|مدينه|مدينة|قريه|قرية|ضاحيه|ضاحية|ريف دمشق|دمشق|موقع|الموقع|العنوان|بمنطقه|in|at|area)\s*[:\-–]?\s*$")
 FINISH_AFTER = re.compile(r"^\s*[:\-–]|^\s*(سوبر|ديلوكس|دولوكس|جيده|جيدة|نظاميه|نظامية|عاديه|عادية|حديثه|حديثة|قديمه|قديمة|جديده|جديدة|ممتازه|ممتازة|لوكس|راقيه|راقية|كامله|كاملة)")
@@ -181,6 +182,13 @@ class Geo:
 def load(additions_path=ADDITIONS_PATH, geo_path=GEO_PATH) -> Geo:
     with open(geo_path, encoding="utf-8") as f:
         data = json.load(f)
+    if os.path.exists(VERIFIED_PATH):
+        with open(VERIFIED_PATH, encoding="utf-8") as f:
+            ver = json.load(f) or {}
+        for l in data["localities"]:
+            v = ver.get(l["id"])
+            if v and isinstance(v.get("c"), list):
+                l["c"], l["approx"] = v["c"], False
     if additions_path and os.path.exists(additions_path):
         with open(additions_path, encoding="utf-8") as f:
             add = json.load(f) or {}
@@ -205,4 +213,10 @@ def load(additions_path=ADDITIONS_PATH, geo_path=GEO_PATH) -> Geo:
                 by_id[lid]["c"] = c
                 by_id[lid]["approx"] = False
         data["localities"] = list(by_id.values())
+        if os.path.exists(VERIFIED_PATH):
+            with open(VERIFIED_PATH, encoding="utf-8") as f:
+                ver = json.load(f) or {}
+            for l in data["localities"]:
+                if l.get("added") and l["id"] in ver and l["id"] not in verified:
+                    l["c"], l["approx"] = ver[l["id"]]["c"], False
     return Geo(data)

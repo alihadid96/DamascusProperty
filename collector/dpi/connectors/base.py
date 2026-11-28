@@ -1,7 +1,7 @@
 import logging
+import re
 import time
-import urllib.robotparser
-from urllib.parse import urlparse
+from urllib.parse import unquote, urlparse
 
 import requests
 
@@ -26,16 +26,18 @@ class Http:
     def allowed(self, url: str) -> bool:
         p = urlparse(url)
         base = f"{p.scheme}://{p.netloc}"
-        rp = self._robots.get(base)
-        if rp is None:
-            rp = urllib.robotparser.RobotFileParser()
+        rules = self._robots.get(base)
+        if rules is None:
             try:
                 r = self.s.get(base + "/robots.txt", timeout=self.timeout)
-                rp.parse(r.text.splitlines() if r.status_code == 200 else [])
+                rules = Robots(r.text if r.status_code == 200 else "")
             except requests.RequestException:
-                rp.parse([])
-            self._robots[base] = rp
-        return rp.can_fetch(USER_AGENT, url)
+                rules = Robots("")
+            self._robots[base] = rules
+        path = p.path or "/"
+        if p.query:
+            path += "?" + p.query
+        return rules.allowed(path)
 
     def get(self, url: str, check_robots: bool = True, ok_status=(), **kw) -> requests.Response:
         if check_robots and not self.allowed(url):
@@ -59,6 +61,54 @@ class Http:
         r = self.s.post(url, timeout=self.timeout, **kw)
         r.raise_for_status()
         return r
+
+
+class Robots:
+    """robots.txt with Google semantics: `*` and `$` wildcards, longest match
+    wins, Allow beats Disallow on ties. Uses the `*` group (or ours)."""
+
+    def __init__(self, text: str):
+        groups, cur, agents, last_was_agent = [], None, [], False
+        for raw in text.splitlines():
+            line = raw.split("#", 1)[0].strip()
+            if ":" not in line:
+                continue
+            k, v = [x.strip() for x in line.split(":", 1)]
+            k = k.lower()
+            if k == "user-agent":
+                if not last_was_agent:
+                    agents = []
+                    cur = {"agents": agents, "rules": []}
+                    groups.append(cur)
+                agents.append(v.lower())
+                last_was_agent = True
+            elif k in ("allow", "disallow") and cur is not None:
+                cur["rules"].append((k == "allow", v))
+                last_was_agent = False
+            else:
+                last_was_agent = False
+        mine = [g for g in groups if any(a and a != "*" and a in USER_AGENT.lower() for a in g["agents"])]
+        star = [g for g in groups if "*" in g["agents"]]
+        self.rules = [r for g in (mine or star) for r in g["rules"]]
+
+    @staticmethod
+    def _rx(pattern):
+        out = ""
+        for ch in pattern:
+            out += ".*" if ch == "*" else ("$" if ch == "$" else re.escape(ch))
+        return re.compile(out)
+
+    def allowed(self, path: str) -> bool:
+        best = None
+        for allow, pat in self.rules:
+            if not pat:
+                continue
+            for cand in {path, unquote(path)}:
+                if self._rx(pat).match(cand):
+                    key = (len(pat), allow)
+                    if best is None or key > best:
+                        best = key
+        return True if best is None else best[1]
 
 
 class Connector:

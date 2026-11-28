@@ -1,0 +1,184 @@
+# Damascus Property Intelligence — source directory.
+#
+# Edit on GitHub to add, remove or tune sources (no code change). Sources can
+# also be added from the app's Administration screen (admin/sources_added.json),
+# and enabled/disabled there (admin/overrides.json → sources).
+#
+# Common keys
+#   id                unique, lowercase, no spaces
+#   name              shown in the app
+#   type              telegram | web | facebook | manual
+#   platform          telegram | website | facebook | manual  (shown as the ad's platform)
+#   region            damascus | rural | both  — used only when an ad names no place
+#   enabled           true / false
+#   interval_minutes  how often to check
+#   agency: true      the source is a real-estate office (ads count as "agent")
+#   store_full_text   false = keep a short excerpt + link to the original
+#   store_contacts    false = do not keep phone numbers from this source
+#   note              shown to admins
+#
+# Collection rules: public content only (public Telegram channel previews,
+# websites as allowed by their robots.txt, official APIs, manual imports).
+# No logins, no private groups, no CAPTCHA bypassing, polite delays.
+
+request_delay_seconds: 1.5
+image_budget_per_run: 500
+llm_budget_per_run: 40         # used only when the ANTHROPIC_API_KEY secret is set
+fx:
+  syp_new_per_usd: null        # set a rate (new Syrian pounds per US dollar) to convert SYP prices; can also be set in the app
+
+sources:
+  # ------------------------------------------------------------ Telegram (public channels)
+  - id: tg_sandy
+    name: "Telegram · عقارات دمشق SandyRealEstate"
+    type: telegram
+    platform: telegram
+    channel: RealEstatesandysy
+    region: damascus
+    agency: true
+    enabled: true
+    interval_minutes: 30
+    public_url: https://t.me/RealEstatesandysy
+
+  - id: tg_akratd
+    name: "Telegram · عقارات دمشق Damascus Property"
+    type: telegram
+    platform: telegram
+    channel: akratd
+    region: damascus
+    agency: true
+    enabled: true
+    interval_minutes: 30
+    public_url: https://t.me/akratd
+
+  - id: tg_realestateindamascus
+    name: "Telegram · عقارات دمشق سوريا"
+    type: telegram
+    platform: telegram
+    channel: realestateindamascus
+    region: damascus
+    agency: true
+    enabled: true
+    interval_minutes: 180
+    public_url: https://t.me/realestateindamascus
+    note: Low activity channel.
+
+  - id: tg_rameeham
+    name: "Telegram · عقارات رامي Ramee Estates"
+    type: telegram
+    platform: telegram
+    channel: rameeham
+    region: both
+    agency: true
+    enabled: false
+    public_url: https://t.me/rameeham
+    note: Disabled — the channel currently posts unrelated spam.
+
+  # ------------------------------------------------------------ Syrian property websites
+  - id: doushesh
+    name: "دوشيش Doushesh"
+    type: web
+    platform: website
+    region: both
+    enabled: true
+    interval_minutes: 60
+    lists:
+      - https://doushesh.com/flats-for-sale/damascus
+      - https://doushesh.com/flats-for-sale/rural-damascus-1
+      - https://doushesh.com/residential-for-sale/rural-damascus-1
+      - https://doushesh.com/residential-for-sale/damascus
+    page_url: "{url}?page={n}"
+    pages: 3
+    link_pattern: "/listing/"
+    body: ["#details"]
+    location: "div.text-xs.font-semibold.text-gray-500"
+    image_pattern: "cdn-eu\\.doushesh\\.com/.+/conversions/image_\\d+-thumb-md"
+    max_new_per_run: 40
+    recheck_per_run: 20
+    public_url: https://doushesh.com
+
+  - id: opensooq
+    name: "السوق المفتوح OpenSooq"
+    type: web
+    platform: website
+    region: both
+    enabled: true
+    interval_minutes: 60
+    lists:
+      - https://sy.opensooq.com/ar/%D8%AF%D9%85%D8%B4%D9%82/%D8%B9%D9%82%D8%A7%D8%B1%D8%A7%D8%AA/%D8%B9%D9%82%D8%A7%D8%B1%D8%A7%D8%AA-%D9%84%D9%84%D8%A8%D9%8A%D8%B9
+      - https://sy.opensooq.com/ar/%D8%B1%D9%8A%D9%81-%D8%AF%D9%85%D8%B4%D9%82/%D8%B9%D9%82%D8%A7%D8%B1%D8%A7%D8%AA/%D8%B9%D9%82%D8%A7%D8%B1%D8%A7%D8%AA-%D9%84%D9%84%D8%A8%D9%8A%D8%B9
+    page_url: "{url}?page={n}"
+    pages: 2
+    link_pattern: "/ar/search/\\d+"
+    body: ["#listingViewDescription"]
+    max_new_per_run: 30
+    recheck_per_run: 15
+    store_full_text: false
+    public_url: https://sy.opensooq.com
+    note: Large classifieds portal — only an excerpt is kept; read the full ad on OpenSooq. Confirm the site's terms before relying on this source.
+
+  - id: tamalk
+    name: "تملك Tamalk"
+    type: web
+    platform: website
+    region: both
+    enabled: true
+    interval_minutes: 120
+    lists: [https://tamalk.com/properties/]
+    page_url: "{url}page/{n}/"
+    pages: 2
+    link_pattern: "tamalk\\.com/property/"
+    body: [".property-description__text"]
+    max_new_per_run: 25
+    recheck_per_run: 10
+    public_url: https://tamalk.com
+
+  - id: syria_prime
+    name: "سوريا برايم Syria Prime"
+    type: web
+    platform: website
+    region: both
+    enabled: true
+    interval_minutes: 60
+    lists: [https://www.syria-prime.com/properties]
+    link_pattern: "/for-sale/"
+    max_new_per_run: 25
+    recheck_per_run: 10
+    public_url: https://www.syria-prime.com
+    note: robots.txt does not allow paging, so only the newest page is read each run.
+
+  - id: maskansy
+    name: "مسكن Maskansy"
+    type: web
+    platform: website
+    region: both
+    enabled: true
+    interval_minutes: 120
+    lists: [https://www.maskansy.com/damascus]
+    link_pattern: "^/property/\\d+"
+    max_new_per_run: 25
+    recheck_per_run: 10
+    public_url: https://www.maskansy.com
+    note: Ad pages are rendered by JavaScript; only the published summary (title, price, place) is available.
+
+  # ------------------------------------------------------------ Facebook
+  - id: facebook_pages
+    name: "Facebook · public property pages"
+    type: facebook
+    platform: facebook
+    region: both
+    enabled: true
+    page_id: null
+    token_env: FB_PAGE_TOKEN
+    public_url: https://www.facebook.com
+    note: Requires configuration — an approved Graph API token (secret FB_PAGE_TOKEN) and page_id. Facebook groups cannot be read by any authorized API; use Manual import in the app for posts from groups.
+
+  # ------------------------------------------------------------ Manual imports
+  - id: manual
+    name: "Manual import"
+    type: manual
+    platform: manual
+    region: both
+    enabled: true
+    interval_minutes: 15
+    note: Ads pasted by administrators in the app (Facebook posts, offices, phone calls).
