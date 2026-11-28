@@ -27,10 +27,38 @@ CANDIDATE = 0.55
 _NOISE = re.compile(r"(\+?\d[\d\s\-]{6,}\d|https?://\S+|@\w+|#\w+)")
 
 
-def text_key(ad):
-    t = normalize((ad.get("title") or "") + " " + (ad.get("text") or ""))
+def text_key(ad, boiler=frozenset()):
+    lines = [normalize(x) for x in ((ad.get("title") or "") + "\n" + (ad.get("text") or "")).splitlines()]
+    t = " ".join(x for x in lines if x and x not in boiler)
     t = _NOISE.sub(" ", t)
     return t[:900]
+
+
+def boilerplate(ads):
+    """Per source: text lines and photos repeated across many ads (site
+    slogans, agency signatures, placeholder images) are not evidence that two
+    ads describe the same property."""
+    from collections import Counter
+    by_src = defaultdict(list)
+    for a in ads.values():
+        by_src[a["source"]].append(a)
+    lines, hashes = {}, set()
+    hcount = Counter()
+    for src, lst in by_src.items():
+        c = Counter()
+        hc = Counter()
+        for a in lst:
+            for x in {normalize(x) for x in ((a.get("title") or "") + "\n" + (a.get("text") or "")).splitlines()}:
+                if x:
+                    c[x] += 1
+            for h in set(a.get("hashes") or []):
+                hc[h] += 1
+                hcount[h] += 1
+        n = len(lst)
+        lines[src] = frozenset(x for x, k in c.items() if k >= 3 and k >= 0.25 * n)
+        hashes |= {h for h, k in hc.items() if k >= 3}
+    hashes |= {h for h, k in hcount.items() if k >= 5}
+    return lines, hashes
 
 
 def _rel(a, b):
@@ -51,8 +79,14 @@ def score(a, b):
         resid = {"apartment", "house"}
         if not ({a["type"], b["type"]} <= resid):
             hard.append("type")
+    if a["source"] == b["source"] and a.get("offer_no") and b.get("offer_no"):
+        if a["offer_no"] != b["offer_no"]:
+            hard.append("offer_number")
+        else:
+            s += 0.5
+            why.append("same_offer_number")
     d = min_distance(a.get("_h") or [], b.get("_h") or []) if a.get("_h") and b.get("_h") else 65
-    strong = False
+    strong = "same_offer_number" in why
     if d <= 4:
         s += 0.5; why.append("same_photos"); strong = True
     elif d <= 8:

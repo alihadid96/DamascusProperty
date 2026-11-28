@@ -216,3 +216,16 @@ def test_pipeline_offline(tmp_path):
     assert m["city:jaramana"]["n"] == 1 and m["gov:rural"]["price"]["min"] in (72000, 75000)
     meta = json.loads((out / "meta.json").read_text())
     assert meta["fx"]["syp_new_per_usd"] == 110
+
+
+def test_offer_numbers_and_boilerplate():
+    base = {"gov": "rural", "city": "babbila", "type": "apartment", "area": 125, "floor": 4, "source": "tg", "phones": ["+963941837740"],
+            "text": "شقة للبيع بدون فرش الموقع ببيلا سوق الشرائي على الشارع العام للسوق 4 غرف"}
+    a = _prep({**base, "id": "a", "native": "1", "offer_no": "413"}, 85000)
+    b = _prep({**base, "id": "b", "native": "2", "offer_no": "416"}, 86000)
+    conf, why, hard = dedupe.score(a, b)
+    assert "offer_number" in hard and conf < dedupe.AUTO
+    ads = {f"x{i}": {"id": f"x{i}", "source": "site", "text": f"شقة {i}\nشاهد الصور والتفاصيل على مسكن", "hashes": [7]} for i in range(5)}
+    lines, hashes = dedupe.boilerplate(ads)
+    assert 7 in hashes and dedupe.normalize("شاهد الصور والتفاصيل على مسكن") in lines["site"]
+    assert extract.offer_no("العرض رقم ( 431 ) منزل للبيع") == "431"

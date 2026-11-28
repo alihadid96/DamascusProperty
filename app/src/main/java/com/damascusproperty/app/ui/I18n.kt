@@ -136,7 +136,8 @@ class Str(val ar: Boolean) {
         "similar_description" -> t("Similar description", "وصف متشابه"); "same_area" -> t("Same area", "نفس المساحة")
         "close_area" -> t("Close area", "مساحة قريبة"); "same_rooms" -> t("Same rooms", "نفس عدد الغرف")
         "same_floor" -> t("Same floor", "نفس الطابق"); "same_neighborhood" -> t("Same neighborhood", "نفس الحي")
-        "same_contact" -> t("Same contact number", "نفس رقم التواصل"); "close_price" -> t("Close price", "سعر قريب")
+        "same_contact" -> t("Same contact number", "نفس رقم التواصل")
+        "same_offer_number" -> t("Same listing number", "نفس رقم العرض"); "offer_number" -> t("different listing number", "رقم عرض مختلف"); "close_price" -> t("Close price", "سعر قريب")
         "neighborhood" -> t("different neighborhood", "حي مختلف"); "area" -> t("different area", "مساحة مختلفة")
         "rooms" -> t("different rooms", "عدد غرف مختلف"); "floor" -> t("different floor", "طابق مختلف"); "type" -> t("different type", "نوع مختلف")
         else -> code

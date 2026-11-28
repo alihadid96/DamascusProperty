@@ -553,7 +553,7 @@ def extract(raw, src: dict, geo, now: datetime):
         "published": raw.published,
         "type": ptype,
         "gov": loc["gov"], "city": loc["city"], "hood": loc["hood"], "sub": loc["sub"],
-        "loc": loc["loc"], "loc_conf": loc["conf"], "loc_match": loc["matched"],
+        "loc": loc["loc"], "loc_conf": loc["conf"], "loc_match": loc["matched"], "loc_text": raw.location,
         "price": pr["amount"] if pr else None,
         "cur": pr["cur"] if pr else None,
         "price_note": pr.get("note") if pr else None,
@@ -601,9 +601,19 @@ def extract(raw, src: dict, geo, now: datetime):
         "videos": list(dict.fromkeys(raw.video_urls or []))[:5] if src.get("store_videos", True) else [],
         "lat": raw.lat, "lon": raw.lon,
         "lang": "ar" if re.search(r"[؀-ۿ]", full) else "en",
+        "offer_no": offer_no(full),
         "price_reduced_text": bool(re.search(r"(تم تنزيل السعر|تخفيض|نزل السعر|سعر مخفض|price reduced|reduced)", nt)),
     }
     return {k: v for k, v in ad.items() if v not in (None, [], "")}, ("no_location" if unlocated else None)
+
+
+OFFER_RX = re.compile(r"(?:العرض|عرض|الاعلان|الإعلان|اعلان|إعلان|كود|الكود|ref|code)\s*(?:رقم|no\.?|#|number)?\s*[:(\[#\s]*\s*(\d{2,7})\b", re.I)
+
+
+def offer_no(text: str):
+    """The advertiser's own listing number («العرض رقم ( 416 )»)."""
+    m = OFFER_RX.search(fix_digits(text or ""))
+    return m.group(1) if m else None
 
 
 def excerpt(text: str, n=280):

@@ -43,7 +43,7 @@ from .images import Hasher, distance
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(HERE)
 SCHEMA = 1
-EXTRACTOR_VERSION = 1      # bump to re-extract stored ads with improved rules
+EXTRACTOR_VERSION = 2      # bump to re-extract stored ads with improved rules
 STALE_DAYS = 120           # an ad not seen/confirmed for this long no longer counts as active
 DROP_DAYS = 400            # forget ads entirely after this long
 MAX_FAILS = 3
@@ -235,6 +235,36 @@ def is_active(ad, now):
     return bool(ref and (now - ref).days <= STALE_DAYS)
 
 
+def relocate(ads, geo, sources):
+    """Re-run location recognition on stored ads, so new or corrected localities
+    (admin/geo_additions.json) apply to ads collected earlier."""
+    region = {s["id"]: s.get("region") for s in sources}
+    moved = 0
+    for a in ads.values():
+        if a.get("admin_fields") and "gov" in a["admin_fields"]:
+            continue
+        r = geo.resolve(a.get("text") or "", a.get("title") or "", a.get("loc_text") or "", region.get(a["source"]))
+        if r["out_of_scope"]:
+            if a.get("status") != "out_of_scope":
+                a["status"] = "out_of_scope"
+                moved += 1
+            continue
+        if not r["gov"]:
+            continue
+        new = {k: r[k] for k in ("gov", "city", "hood", "sub", "loc")}
+        if any(a.get(k) != v for k, v in new.items()):
+            moved += 1
+        for k, v in new.items():
+            if v is None:
+                a.pop(k, None)
+            else:
+                a[k] = v
+        a["loc_conf"], a["loc_match"] = r["conf"], r["matched"]
+        if a.get("status") in ("unlocated", "out_of_scope"):
+            a["status"] = "active"
+    return moved
+
+
 def apply_ad_overrides(ads, ov):
     for aid, patch in (ov.get("ads") or {}).items():
         if aid in ads and isinstance(patch, dict):
@@ -262,10 +292,11 @@ def _day(ad):
 
 
 def build_properties(ads, ov, fx, now, img_cache):
-    usable = {aid: a for aid, a in ads.items() if a.get("gov") and not a.get("hidden") and a.get("status") != "unlocated"}
+    usable = {aid: a for aid, a in ads.items() if a.get("gov") and not a.get("hidden") and a.get("status") not in ("unlocated", "out_of_scope")}
+    boiler_lines, boiler_hashes = dedupe.boilerplate(usable)
     for a in usable.values():
-        a["_h"] = a.get("hashes") or []
-        a["_t"] = dedupe.text_key(a)
+        a["_h"] = [h for h in (a.get("hashes") or []) if h not in boiler_hashes]
+        a["_t"] = dedupe.text_key(a, boiler_lines.get(a["source"], frozenset()))
         a["_usd"] = ad_usd(a, fx)
         a["_day"] = _day(a)
         a["_active"] = is_active(a, now)
@@ -396,7 +427,7 @@ def consolidate(p, ads, patch, now):
                 imgs.append(u)
     rec["images"] = imgs[:30]
     rec["videos"] = list(dict.fromkeys(v for a in members for v in a.get("videos", [])))[:6]
-    rec["hashes"] = list(dict.fromkeys(h for a in members for h in (a.get("_h") or [])))[:12]
+    rec["hashes"] = list(dict.fromkeys(h for a in members for h in (a.get("_h") or [])))[:12]   # placeholders already removed
     lat = next((a["lat"] for a in members if a.get("lat")), None)
     lon = next((a["lon"] for a in members if a.get("lon")), None)
     if lat and lon:
@@ -608,6 +639,7 @@ def main(argv=None):
                 ad["hashes"] = hs
     if len(st["img"]) > 60000:
         st["img"] = dict(list(st["img"].items())[-40000:])
+    run["relocated"] = relocate(ads, geo, cfg.get("sources", []))
     apply_ad_overrides(ads, ov)
     props = build_properties(ads, ov, fx, now, st["img"])
     market = market_stats(props, now, st.setdefault("market_hist", {}))

@@ -101,7 +101,16 @@ class Geo:
 
         Returns dict: gov, city, hood, sub, loc (leaf id or None), conf (high|medium|low|none),
         matched (alias), out_of_scope (bool)."""
-        fields = [(normalize(location), 6), (normalize(title), 4)]
+        # a breadcrumb ("ريف دمشق > مركز ريف دمشق > جرمانا") is most specific at its end;
+        # the earlier parts are administrative districts and must not outrank the title
+        fields = []
+        if location and re.search(r"[>›»]", location):
+            parts = [p for p in re.split(r"[>›»]", location) if p.strip()]
+            fields.append((normalize(parts[-1]), 6))
+            fields.append((normalize(" ".join(parts[:-1])), 2))
+        else:
+            fields.append((normalize(location), 6))
+        fields.append((normalize(title), 4))
         body = normalize(text)
         fields += [(body[:400], 3), (body[400:], 1)]
         cands = {}
@@ -137,7 +146,7 @@ class Geo:
                     govs[gid] = max(govs.get(gid, 0), base)
                     break
         oos = 0
-        head = " ".join(f for f, b in fields[:3] if f)
+        head = " ".join(f for f, b in fields if f and b >= 2)[:900]
         for rx, n in self._oos:
             if rx.search(head):
                 oos += 1
