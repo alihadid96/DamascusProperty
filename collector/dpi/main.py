@@ -43,7 +43,7 @@ from .images import Hasher, distance
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(HERE)
 SCHEMA = 1
-EXTRACTOR_VERSION = 2      # bump to re-extract stored ads with improved rules
+EXTRACTOR_VERSION = 3      # bump to re-extract stored ads with improved rules
 STALE_DAYS = 120           # an ad not seen/confirmed for this long no longer counts as active
 DROP_DAYS = 400            # forget ads entirely after this long
 MAX_FAILS = 3

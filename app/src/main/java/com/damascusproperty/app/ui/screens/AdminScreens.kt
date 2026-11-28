@@ -151,16 +151,16 @@ fun AdminScreen(vm: MainViewModel, nav: (String) -> Unit, back: () -> Unit) {
                 val x = stats
                 if (x != null) {
                     FlowRow(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        StatTile(s.t("Properties", "العقارات"), s.n(x.properties), Modifier.width(150.dp), sub = s.t("${x.active} active", "${x.active} نشط"))
-                        StatTile(s.t("Advertisements", "الإعلانات"), s.n(x.ads), Modifier.width(150.dp), sub = s.t("${x.adsRemoved} removed", "${x.adsRemoved} محذوف"))
-                        StatTile(s.t("Collected today", "جُمع اليوم"), s.n(x.collectedToday), Modifier.width(150.dp))
-                        StatTile(s.t("Multi-ad properties", "عقارات بعدة إعلانات"), s.n(x.multiAd), Modifier.width(150.dp))
-                        StatTile(s.t("Possible duplicates", "تكرارات محتملة"), s.n(x.possibleDuplicates), Modifier.width(150.dp), color = Warn)
-                        StatTile(s.t("Unlocated ads", "إعلانات بلا موقع"), s.n(x.unlocated), Modifier.width(150.dp), color = Warn)
-                        StatTile(s.t("Conflicts", "تعارضات"), s.n(x.withConflicts), Modifier.width(150.dp))
-                        StatTile(s.t("Flagged", "مُنبَّه عليها"), s.n(x.flagged), Modifier.width(150.dp), color = Bad)
-                        StatTile(s.t("Avg completeness", "متوسط الاكتمال"), "${x.avgCompleteness}%", Modifier.width(150.dp))
-                        StatTile(s.t("Collection success (24h)", "نجاح الجمع (24 ساعة)"), x.successRate?.let { "${(it * 100).toInt()}%" } ?: "—", Modifier.width(150.dp), color = Good)
+                        StatTile(s.t("Properties", "العقارات"), s.n(x.properties), Modifier.fillMaxWidth(0.48f), sub = s.t("${x.active} active", "${x.active} نشط"))
+                        StatTile(s.t("Advertisements", "الإعلانات"), s.n(x.ads), Modifier.fillMaxWidth(0.48f), sub = s.t("${x.adsRemoved} removed", "${x.adsRemoved} محذوف"))
+                        StatTile(s.t("Collected today", "جُمع اليوم"), s.n(x.collectedToday), Modifier.fillMaxWidth(0.48f))
+                        StatTile(s.t("Multi-ad properties", "عقارات بعدة إعلانات"), s.n(x.multiAd), Modifier.fillMaxWidth(0.48f))
+                        StatTile(s.t("Possible duplicates", "تكرارات محتملة"), s.n(x.possibleDuplicates), Modifier.fillMaxWidth(0.48f), color = Warn)
+                        StatTile(s.t("Unlocated ads", "إعلانات بلا موقع"), s.n(x.unlocated), Modifier.fillMaxWidth(0.48f), color = Warn)
+                        StatTile(s.t("Conflicts", "تعارضات"), s.n(x.withConflicts), Modifier.fillMaxWidth(0.48f))
+                        StatTile(s.t("Flagged", "مُنبَّه عليها"), s.n(x.flagged), Modifier.fillMaxWidth(0.48f), color = Bad)
+                        StatTile(s.t("Avg completeness", "متوسط الاكتمال"), "${x.avgCompleteness}%", Modifier.fillMaxWidth(0.48f))
+                        StatTile(s.t("Collection success (24h)", "نجاح الجمع (24 ساعة)"), x.successRate?.let { "${(it * 100).toInt()}%" } ?: "—", Modifier.fillMaxWidth(0.48f), color = Good)
                     }
                     SectionHeader(s.t("Data quality — share of properties with…", "جودة البيانات — نسبة العقارات التي فيها…"))
                     Bars(x.fieldCoverage.entries.map { s.field(it.key) to it.value * 100 }, valueText = { "${it.toInt()}%" })

@@ -157,9 +157,11 @@ def _int_word(w):
     return AR_NUM.get(w)
 
 
+_NUMW = r"(?:(?<=\s)|^)(\d+|" + "|".join(AR_NUM) + r")"
 ROOMS_RX = [
-    re.compile(r"(\d+|" + "|".join(AR_NUM) + r")\s*(?:غرف|غرفه|غرفة)\s*(?:نوم)?"),
-    re.compile(r"(?:غرف النوم|عدد الغرف|غرف)\s*[:\-–]?\s*(\d+)"),
+    re.compile(r"(?:غرف النوم|عدد غرف النوم|عدد الغرف|bedrooms)\s*[:\-–]?\s*(\d+)"),
+    re.compile(_NUMW + r"\s*(?:غرف|غرفه|غرفة)\s*(?:نوم)?"),
+    re.compile(r"(?:غرف)\s*[:\-–]?\s*(\d+)"),
     re.compile(r"(\d)\s*\+\s*(?:صالون|صاله|صالة|1|صالتين)"),
     re.compile(r"(\d+)\s*(?:bed(?:room)?s?|br)\b"),
 ]
@@ -186,7 +188,10 @@ def rooms(nt: str):
 
 
 def baths(nt: str):
-    m = re.search(r"(\d+|" + "|".join(AR_NUM) + r")\s*(?:حمامات|حمام|bath(?:room)?s?)", nt)
+    m = re.search(r"(?:عدد الحمامات|الحمامات|bathrooms)\s*[:\-–]?\s*(\d+)", nt)
+    if m and 0 < int(m.group(1)) <= 10:
+        return int(m.group(1))
+    m = re.search(_NUMW + r"\s*(?:حمامات|حمام|bath(?:room)?s?)(?:\s|$)", nt)
     if m:
         v = _int_word(m.group(1))
         if v and v <= 10:
@@ -318,7 +323,7 @@ def lex_match(nt: str, terms, earliest=False):
     the term that appears first in the text wins (used for the property type)."""
     best = None
     for t, key in terms:
-        m = re.search(r"(?:^|\s)(?:و|ب|ال|لل)?" + re.escape(t) + r"(?:\s|$)", nt)
+        m = re.search(r"(?:^|\s)(?:و|ب|ال|لل)?" + re.escape(t) + r"(?:\s|$)(?!\s*[:\-–]?\s*(?:لا|no|غير)(?:\s|$))", nt)
         if m:
             if not earliest:
                 return key

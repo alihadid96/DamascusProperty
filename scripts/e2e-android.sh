@@ -17,13 +17,17 @@ go search;                  shot 02-search 6
 go filters;                 shot 03-filters 4
 adb shell input keyevent 4; sleep 1
 go "property/FIRST";        shot 04-detail 10
-adb shell input swipe 500 1600 500 400 400; shot 05-detail-scroll 3
-adb shell input swipe 500 1600 500 300 400; shot 06-detail-scroll2 3
+SIZE=$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1); W=${SIZE%x*}; H=${SIZE#*x}
+sw() { adb shell input swipe $((W/2)) $((H*85/100)) $((W/2)) $((H*20/100)) 500; }
+sw; sw; shot 05-detail-scroll 2
+sw; sw; shot 06-detail-scroll2 2
+sw; sw; sw; shot 06b-detail-scroll3 2
 go "dups/FIRST_MULTI";      shot 07-duplicates 8
 go map;                     shot 08-map 20
 go "map?focus=jaramana";    shot 09-map-jaramana 12
 go compare;                 shot 10-compare 5
 go "market/gov:rural";      shot 11-market-rural 5
+sw; sw; shot 11b-market-charts 2
 go "region/rural";          shot 12-region-rural 4
 go more;                    shot 13-more 3
 go admin;                   shot 14-admin 3
