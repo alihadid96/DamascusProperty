@@ -75,7 +75,7 @@ def verify(data: dict, text: str, geo) -> dict:
     for k, field in (("area_m2", "area"), ("bedrooms", "beds"), ("bathrooms", "baths")):
         v = data.get(k)
         if isinstance(v, (int, float)) and v > 0 and str(int(v)) in nums:
-            out[field] = v
+            out[field] = float(v) if field == "area" else int(v)
     if isinstance(data.get("floor"), int) and -1 <= data["floor"] <= 40:
         if str(data["floor"]) in nums or data["floor"] in (0, -1, 1, 2, 3, 4, 5):
             # ordinal floors are written in words; the word check is done by the rules, so accept small values

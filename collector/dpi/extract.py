@@ -524,11 +524,11 @@ def extract(raw, src: dict, geo, now: datetime):
         deed = "green_tapu"
     furnished = None
     if re.search(r"(غير مفروشه|غير مفروشة|بدون فرش|بدون عفش|unfurnished|فارغه|فارغة)", nt):
-        furnished = False
+        furnished = "no"
     elif re.search(r"(امكانيه البيع مع الفرش|إمكانية البيع مع الفرش|مع او بدون فرش|مع الفرش او بدون)", nt):
         furnished = "optional"
     elif re.search(r"(مفروشه|مفروشة|مع الفرش|بالفرش|مع العفش|furnished|مفروش)", nt):
-        furnished = True
+        furnished = "yes"
     occ = None
     if re.search(r"(لم تسكن|لم يسكن|اول ساكن|أول ساكن|اول سكن|جديده لم|جديدة لم|brand new|never lived)", nt):
         occ = "new"

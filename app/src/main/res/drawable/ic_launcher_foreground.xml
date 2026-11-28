@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <!-- skyline: dome + buildings -->
+    <path android:fillColor="#FFFFFF" android:pathData="M30,74v-22h10v22z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M42,74v-30h12v30z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M56,74v-18a8,8 0,0 1,16 0v18z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M63,40h2v8h-2z"/>
+    <path android:fillColor="#13294B" android:pathData="M45,48h2v3h-2zM49,48h2v3h-2zM45,55h2v3h-2zM49,55h2v3h-2zM45,62h2v3h-2zM49,62h2v3h-2zM33,56h2v3h-2zM33,63h2v3h-2z"/>
+    <!-- gold magnifier -->
+    <path android:fillColor="#B8913A" android:pathData="M70,56a9,9 0,1 1,0 18a9,9 0,1 1,0 -18zM70,60a5,5 0,1 0,0 10a5,5 0,1 0,0 -10z"/>
+    <path android:fillColor="#B8913A" android:pathData="M75.5,72.5l3,-3l8,8l-3,3z"/>
+</vector>

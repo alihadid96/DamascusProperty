@@ -7,3 +7,5 @@ local.properties
 __pycache__/
 .pytest_cache/
 /collector/out/
+/e2e/
+/dist/
