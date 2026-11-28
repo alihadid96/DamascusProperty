@@ -1676,10 +1676,9 @@
   {
    "id": "qudsaya_khayatin",
    "gov": "rural",
-   "kind": "city",
+   "kind": "area",
    "ar": "خياطين",
    "en": "Khayatin (Qudsaya)",
-   "group": "west",
    "aliases": [
     "قدسيا خياطين"
    ],
@@ -1687,7 +1686,8 @@
     33.545,
     36.23
    ],
-   "approx": true
+   "approx": true,
+   "parent": "qudsaya"
   },
   {
    "id": "jaramana_wahda",
