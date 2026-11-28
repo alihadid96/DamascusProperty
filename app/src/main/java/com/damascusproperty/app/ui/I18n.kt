@@ -90,7 +90,7 @@ class Str(val ar: Boolean) {
     fun yesNo(b: Boolean?) = when (b) { true -> t("Yes", "نعم"); false -> t("No", "لا"); null -> notAvailable }
 
     fun furnished(v: String?) = when (v) {
-        "yes" -> t("Furnished", "مفروشة"); "no" -> t("Unfurnished", "غير مفروشة")
+        "yes", "true" -> t("Furnished", "مفروشة"); "no", "false" -> t("Unfurnished", "غير مفروشة")
         "optional" -> t("With or without furniture", "مع أو بدون فرش"); else -> notAvailable
     }
 

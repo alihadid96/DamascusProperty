@@ -241,6 +241,8 @@ def relocate(ads, geo, sources):
     region = {s["id"]: s.get("region") for s in sources}
     moved = 0
     for a in ads.values():
+        if isinstance(a.get("furnished"), bool):          # records written before v2 of the extractor
+            a["furnished"] = "yes" if a["furnished"] else "no"
         if a.get("admin_fields") and "gov" in a["admin_fields"]:
             continue
         r = geo.resolve(a.get("text") or "", a.get("title") or "", a.get("loc_text") or "", region.get(a["source"]))

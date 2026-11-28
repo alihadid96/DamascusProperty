@@ -129,7 +129,7 @@ fun HomeScreen(vm: MainViewModel, nav: (String) -> Unit, openSearch: () -> Unit)
                                     placeholder = { Text(s.t("Any — tap to choose", "أي موقع — اضغط للاختيار")) },
                                     modifier = Modifier.fillMaxWidth().padding(top = 6.dp).clickable { picker = true },
                                 )
-                                Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                FlowRow(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                     listOf("apartment", "house", "villa", "land", "commercial").forEach { t ->
                                         FilterChip(selected = type == t, onClick = { type = if (type == t) null else t },
                                             label = { Text(vm.lex.type(t, s.ar) ?: t, fontSize = 12.sp) })

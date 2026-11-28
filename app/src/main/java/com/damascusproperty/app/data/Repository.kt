@@ -12,6 +12,8 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.jsonObject
 import okhttp3.Cache
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -26,7 +28,7 @@ sealed interface SyncResult {
 }
 
 class Repository(private val ctx: Context, private val assetGeo: String) {
-    val json = Json { ignoreUnknownKeys = true; explicitNulls = false; coerceInputValues = true }
+    val json = Json { ignoreUnknownKeys = true; explicitNulls = false; coerceInputValues = true; isLenient = true }
     val dao = AppDb.get(ctx).dao()
     val settings = SettingsRepo(ctx)
 
@@ -83,7 +85,13 @@ class Repository(private val ctx: Context, private val assetGeo: String) {
                 settings.markSynced(meta.generatedAt)
                 return@withContext SyncResult.Unchanged
             }
-            val feed = decode(CardsFeed.serializer(), get("properties.json"))
+            // decode item by item: one malformed record must not hide the whole feed
+            val root = json.parseToJsonElement(get("properties.json")).jsonObject
+            val items = (root["items"] as? JsonArray ?: JsonArray(emptyList())).mapNotNull { e ->
+                runCatching { json.decodeFromJsonElement(Card.serializer(), e) }.getOrNull()
+            }
+            val feed = CardsFeed(generatedAt = meta.generatedAt, items = items)
+            if (items.isEmpty() && root["items"] is JsonArray && (root["items"] as JsonArray).isNotEmpty()) throw IOException("feed format not understood")
             val old = have.toSet()
             dao.replaceCards(feed.items.map {
                 CardEntity(it.id, json.encodeToString(Card.serializer(), it), parseTime(it.published ?: it.firstSeen))
