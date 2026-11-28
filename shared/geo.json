@@ -1,0 +1,1804 @@
+{
+ "version": 1,
+ "note": "Initial dataset, not a fixed limit. Coordinates marked approx are locality centroids for the map only; run the 'Geo check' workflow to verify them against OpenStreetMap. Edit this file or use the in-app admin panel to add localities.",
+ "governorates": [
+  {
+   "id": "damascus",
+   "ar": "دمشق",
+   "en": "Damascus",
+   "aliases": [
+    "دمشق",
+    "الشام",
+    "مدينة دمشق",
+    "Damascus",
+    "Dimashq",
+    "Sham",
+    "Damascus City"
+   ],
+   "c": [
+    33.513,
+    36.292
+   ]
+  },
+  {
+   "id": "rural",
+   "ar": "ريف دمشق",
+   "en": "Rural Damascus",
+   "aliases": [
+    "ريف دمشق",
+    "ريف الشام",
+    "محافظة ريف دمشق",
+    "Rural Damascus",
+    "Rif Dimashq",
+    "Reef Dimashq",
+    "Damascus Countryside",
+    "Rif Damascus"
+   ],
+   "c": [
+    33.52,
+    36.32
+   ]
+  }
+ ],
+ "cities": [
+  {
+   "id": "damascus_city",
+   "gov": "damascus",
+   "ar": "مدينة دمشق",
+   "en": "Damascus City"
+  }
+ ],
+ "groups": [
+  {
+   "id": "douma_area",
+   "gov": "rural",
+   "ar": "منطقة دوما والغوطة الشرقية",
+   "en": "Douma area (Eastern Ghouta)"
+  },
+  {
+   "id": "east_south",
+   "gov": "rural",
+   "ar": "شرق وجنوب ريف دمشق",
+   "en": "Eastern & southern Rural Damascus"
+  },
+  {
+   "id": "west",
+   "gov": "rural",
+   "ar": "غرب ريف دمشق",
+   "en": "Western Rural Damascus"
+  },
+  {
+   "id": "north",
+   "gov": "rural",
+   "ar": "شمال ريف دمشق والقلمون",
+   "en": "Northern Rural Damascus (Qalamoun)"
+  }
+ ],
+ "out_of_scope": [
+  "حلب",
+  "حمص",
+  "حماة",
+  "حماه",
+  "اللاذقية",
+  "اللاذقيه",
+  "طرطوس",
+  "ادلب",
+  "إدلب",
+  "درعا",
+  "السويداء",
+  "القنيطرة",
+  "دير الزور",
+  "الرقة",
+  "الحسكة",
+  "القامشلي",
+  "بانياس",
+  "جبلة",
+  "تلكلخ",
+  "سلمية",
+  "مصياف",
+  "صافيتا",
+  "بيروت",
+  "لبنان",
+  "تركيا",
+  "اسطنبول",
+  "عمان الاردن",
+  "دبي",
+  "Aleppo",
+  "Homs",
+  "Hama",
+  "Latakia",
+  "Lattakia",
+  "Tartus",
+  "Tartous",
+  "Idlib",
+  "Daraa",
+  "Sweida",
+  "Suwayda",
+  "Quneitra",
+  "Deir ez-Zor",
+  "Raqqa",
+  "Hasakah",
+  "Beirut",
+  "Lebanon",
+  "Istanbul",
+  "Dubai"
+ ],
+ "localities": [
+  {
+   "id": "mezzeh",
+   "gov": "damascus",
+   "kind": "neighborhood",
+   "ar": "المزة",
+   "en": "Mezzeh",
+   "parent": "damascus_city",
+   "aliases": [
+    "مزة",
+    "Mazzeh",
+    "Mezze",
+    "Mazza",
+    "Al-Mezzeh",
+    "Mazzah"
+   ],
+   "c": [
+    33.5,
+    36.255
+   ],
+   "approx": true
+  },
+  {
+   "id": "abu_rummaneh",
+   "gov": "damascus",
+   "kind": "neighborhood",
+   "ar": "أبو رمانة",
+   "en": "Abu Rummaneh",
+   "parent": "damascus_city",
+   "aliases": [
+    "ابو رمانه",
+    "Abu Rumaneh",
+    "Abou Roumaneh",
+    "Abu Romana"
+   ],
+   "c": [
+    33.517,
+    36.285
+   ],
+   "approx": true
+  },
+  {
+   "id": "kafr_sousa",
+   "gov": "damascus",
+   "kind": "neighborhood",
+   "ar": "كفرسوسة",
+   "en": "Kafr Sousa",
+   "parent": "damascus_city",
+   "aliases": [
+    "كفر سوسة",
+    "كفرسوسه",
+    "كفر سوسه",
+    "Kafr Souseh",
+    "Kafarsouseh",
+    "Kafr Sousseh",
+    "Kafarsousa"
+   ],
+   "c": [
+    33.495,
+    36.274
+   ],
+   "approx": true
+  },
+  {
+   "id": "malki",
+   "gov": "damascus",
+   "kind": "neighborhood",
+   "ar": "المالكي",
+   "en": "Malki",
+   "parent": "damascus_city",
+   "aliases": [
+    "مالكي",
+    "Al-Malki",
+    "Maliki"
+   ],
+   "c": [
+    33.522,
+    36.28
+   ],
+   "approx": true
+  },
+  {
+   "id": "baramkeh",
+   "gov": "damascus",
+   "kind": "neighborhood",
+   "ar": "البرامكة",
+   "en": "Baramkeh",
+   "parent": "damascus_city",
+   "aliases": [
+    "برامكة",
+    "Baramka",
+    "Al-Baramkeh"
+   ],
+   "c": [
+    33.507,
+    36.289
+   ],
+   "approx": true
+  },
+  {
+   "id": "shaalan",
+   "gov": "damascus",
+   "kind": "neighborhood",
+   "ar": "الشعلان",
+   "en": "Shaalan",
+   "parent": "damascus_city",
+   "aliases": [
+    "شعلان",
+    "Al-Shaalan",
+    "Shalan"
+   ],
+   "c": [
+    33.516,
+    36.292
+   ],
+   "approx": true
+  },
+  {
+   "id": "rukn_aldin",
+   "gov": "damascus",
+   "kind": "neighborhood",
+   "ar": "ركن الدين",
+   "en": "Rukn al-Din",
+   "parent": "damascus_city",
+   "aliases": [
+    "ركن الدين",
+    "Rukneddine",
+    "Rukn Eddin",
+    "Rukn al Din"
+   ],
+   "c": [
+    33.54,
+    36.297
+   ],
+   "approx": true
+  },
+  {
+   "id": "qassaa",
+   "gov": "damascus",
+   "kind": "neighborhood",
+   "ar": "القصاع",
+   "en": "Qassaa",
+   "parent": "damascus_city",
+   "aliases": [
+    "قصاع",
+    "Al-Qassaa",
+    "Kassaa",
+    "Qasaa"
+   ],
+   "c": [
+    33.518,
+    36.315
+   ],
+   "approx": true
+  },
+  {
+   "id": "bab_touma",
+   "gov": "damascus",
+   "kind": "neighborhood",
+   "ar": "باب توما",
+   "en": "Bab Touma",
+   "parent": "damascus_city",
+   "aliases": [
+    "Bab Tuma",
+    "Bab Thomas"
+   ],
+   "c": [
+    33.513,
+    36.317
+   ],
+   "approx": true
+  },
+  {
+   "id": "midan",
+   "gov": "damascus",
+   "kind": "neighborhood",
+   "ar": "الميدان",
+   "en": "Midan",
+   "parent": "damascus_city",
+   "aliases": [
+    "ميدان",
+    "Al-Midan",
+    "Maidan",
+    "Meidan"
+   ],
+   "c": [
+    33.49,
+    36.3
+   ],
+   "approx": true,
+   "weak": true
+  },
+  {
+   "id": "mazraa",
+   "gov": "damascus",
+   "kind": "neighborhood",
+   "ar": "المزرعة",
+   "en": "Mazraa",
+   "parent": "damascus_city",
+   "aliases": [
+    "حي المزرعة",
+    "Al-Mazraa",
+    "Mazraa Damascus"
+   ],
+   "c": [
+    33.525,
+    36.3
+   ],
+   "approx": true,
+   "strict": true,
+   "note": "Also a common word (farm): counted only with a location context such as «حي المزرعة» or «في المزرعة دمشق»."
+  },
+  {
+   "id": "muhajirin",
+   "gov": "damascus",
+   "kind": "neighborhood",
+   "ar": "المهاجرين",
+   "en": "Muhajirin",
+   "parent": "damascus_city",
+   "aliases": [
+    "مهاجرين",
+    "Al-Muhajireen",
+    "Muhajireen",
+    "Mouhajirine"
+   ],
+   "c": [
+    33.527,
+    36.278
+   ],
+   "approx": true
+  },
+  {
+   "id": "dummar",
+   "gov": "damascus",
+   "kind": "neighborhood",
+   "ar": "دمر",
+   "en": "Dummar",
+   "parent": "damascus_city",
+   "aliases": [
+    "دمر البلد",
+    "Dumar",
+    "Doummar"
+   ],
+   "c": [
+    33.53,
+    36.23
+   ],
+   "approx": true
+  },
+  {
+   "id": "barzeh",
+   "gov": "damascus",
+   "kind": "neighborhood",
+   "ar": "برزة",
+   "en": "Barzeh",
+   "parent": "damascus_city",
+   "aliases": [
+    "برزه",
+    "مساكن برزة",
+    "Barza",
+    "Barzah"
+   ],
+   "c": [
+    33.555,
+    36.32
+   ],
+   "approx": true
+  },
+  {
+   "id": "qaboun",
+   "gov": "damascus",
+   "kind": "neighborhood",
+   "ar": "القابون",
+   "en": "Qaboun",
+   "parent": "damascus_city",
+   "aliases": [
+    "قابون",
+    "Al-Qaboun",
+    "Qabun",
+    "Kaboun"
+   ],
+   "c": [
+    33.545,
+    36.34
+   ],
+   "approx": true
+  },
+  {
+   "id": "jobar",
+   "gov": "damascus",
+   "kind": "neighborhood",
+   "ar": "جوبر",
+   "en": "Jobar",
+   "parent": "damascus_city",
+   "aliases": [
+    "Jawbar",
+    "Jobar Damascus"
+   ],
+   "c": [
+    33.525,
+    36.335
+   ],
+   "approx": true,
+   "note": "The brief also lists Jobar under Rural Damascus (Douma area) 'where applicable'. Jobar is a district of Damascus city, so it is kept here once; add a Rural entry from the admin panel if a separate locality is meant."
+  },
+  {
+   "id": "tadamon",
+   "gov": "damascus",
+   "kind": "neighborhood",
+   "ar": "التضامن",
+   "en": "Tadamon",
+   "parent": "damascus_city",
+   "aliases": [
+    "تضامن",
+    "Al-Tadamon",
+    "Tadamun"
+   ],
+   "c": [
+    33.475,
+    36.305
+   ],
+   "approx": true
+  },
+  {
+   "id": "yarmouk",
+   "gov": "damascus",
+   "kind": "neighborhood",
+   "ar": "مخيم اليرموك",
+   "en": "Yarmouk",
+   "parent": "damascus_city",
+   "aliases": [
+    "اليرموك",
+    "Yarmouk Camp",
+    "Yarmuk"
+   ],
+   "c": [
+    33.475,
+    36.297
+   ],
+   "approx": true
+  },
+  {
+   "id": "dummar_project",
+   "gov": "damascus",
+   "kind": "neighborhood",
+   "ar": "مشروع دمر",
+   "en": "Dummar Project",
+   "parent": "damascus_city",
+   "aliases": [
+    "الشام الجديدة",
+    "ضاحية دمر",
+    "Mashrou Dummar",
+    "Mashrou' Dummar",
+    "New Sham",
+    "Al-Sham Al-Jadida"
+   ],
+   "c": [
+    33.515,
+    36.225
+   ],
+   "approx": true,
+   "note": "The brief lists this under Western Rural Damascus; it lies inside Damascus governorate (Dummar district), so it is filed under Damascus. Move it in the admin panel if needed."
+  },
+  {
+   "id": "salhiyeh",
+   "gov": "damascus",
+   "kind": "neighborhood",
+   "ar": "الصالحية",
+   "en": "Salhiyeh",
+   "parent": "damascus_city",
+   "aliases": [
+    "صالحية",
+    "Al-Salihiyah",
+    "Salihiyya"
+   ],
+   "c": [
+    33.525,
+    36.29
+   ],
+   "approx": true
+  },
+  {
+   "id": "abbasiyin",
+   "gov": "damascus",
+   "kind": "neighborhood",
+   "ar": "العباسيين",
+   "en": "Abbasiyin",
+   "parent": "damascus_city",
+   "aliases": [
+    "عباسيين",
+    "Abbasiyeen",
+    "Al-Abbasiyin"
+   ],
+   "c": [
+    33.526,
+    36.325
+   ],
+   "approx": true
+  },
+  {
+   "id": "tijara",
+   "gov": "damascus",
+   "kind": "neighborhood",
+   "ar": "التجارة",
+   "en": "Tijara",
+   "parent": "damascus_city",
+   "aliases": [
+    "حي التجارة",
+    "Al-Tijara",
+    "Tijarah"
+   ],
+   "c": [
+    33.523,
+    36.317
+   ],
+   "approx": true,
+   "strict": true
+  },
+  {
+   "id": "zahira",
+   "gov": "damascus",
+   "kind": "neighborhood",
+   "ar": "الزاهرة",
+   "en": "Zahira",
+   "parent": "damascus_city",
+   "aliases": [
+    "زاهرة",
+    "الزاهرة الجديدة",
+    "الزاهرة القديمة",
+    "Al-Zahira",
+    "Zahera"
+   ],
+   "c": [
+    33.495,
+    36.308
+   ],
+   "approx": true
+  },
+  {
+   "id": "qanawat",
+   "gov": "damascus",
+   "kind": "neighborhood",
+   "ar": "القنوات",
+   "en": "Qanawat",
+   "parent": "damascus_city",
+   "aliases": [
+    "قنوات",
+    "Al-Qanawat"
+   ],
+   "c": [
+    33.508,
+    36.295
+   ],
+   "approx": true
+  },
+  {
+   "id": "mayasat",
+   "gov": "damascus",
+   "kind": "neighborhood",
+   "ar": "الميسات",
+   "en": "Mayasat",
+   "parent": "damascus_city",
+   "aliases": [
+    "ميسات",
+    "Al-Mayasat"
+   ],
+   "c": [
+    33.53,
+    36.292
+   ],
+   "approx": true
+  },
+  {
+   "id": "qusour",
+   "gov": "damascus",
+   "kind": "neighborhood",
+   "ar": "القصور",
+   "en": "Qusour",
+   "parent": "damascus_city",
+   "aliases": [
+    "حي القصور",
+    "Al-Qusour"
+   ],
+   "c": [
+    33.522,
+    36.308
+   ],
+   "approx": true,
+   "weak": true
+  },
+  {
+   "id": "shaghour",
+   "gov": "damascus",
+   "kind": "neighborhood",
+   "ar": "الشاغور",
+   "en": "Shaghour",
+   "parent": "damascus_city",
+   "aliases": [
+    "شاغور",
+    "Al-Shaghour"
+   ],
+   "c": [
+    33.505,
+    36.31
+   ],
+   "approx": true
+  },
+  {
+   "id": "bab_sharqi",
+   "gov": "damascus",
+   "kind": "neighborhood",
+   "ar": "باب شرقي",
+   "en": "Bab Sharqi",
+   "parent": "damascus_city",
+   "aliases": [
+    "Bab Sharki"
+   ],
+   "c": [
+    33.51,
+    36.318
+   ],
+   "approx": true
+  },
+  {
+   "id": "hariqa",
+   "gov": "damascus",
+   "kind": "neighborhood",
+   "ar": "الحريقة",
+   "en": "Hariqa",
+   "parent": "damascus_city",
+   "aliases": [
+    "حريقة",
+    "Al-Hariqa"
+   ],
+   "c": [
+    33.509,
+    36.302
+   ],
+   "approx": true
+  },
+  {
+   "id": "qadam",
+   "gov": "damascus",
+   "kind": "neighborhood",
+   "ar": "القدم",
+   "en": "Qadam",
+   "parent": "damascus_city",
+   "aliases": [
+    "حي القدم",
+    "Al-Qadam"
+   ],
+   "c": [
+    33.463,
+    36.295
+   ],
+   "approx": true,
+   "weak": true
+  },
+  {
+   "id": "old_city",
+   "gov": "damascus",
+   "kind": "neighborhood",
+   "ar": "دمشق القديمة",
+   "en": "Old City",
+   "parent": "damascus_city",
+   "aliases": [
+    "الشام القديمة",
+    "Old Damascus"
+   ],
+   "c": [
+    33.511,
+    36.308
+   ],
+   "approx": true
+  },
+  {
+   "id": "mezzeh_west_villas",
+   "gov": "damascus",
+   "kind": "area",
+   "ar": "فيلات غربية",
+   "en": "Mezzeh Western Villas",
+   "parent": "mezzeh",
+   "aliases": [
+    "الفيلات الغربية",
+    "مزة فيلات غربية",
+    "Western Villas"
+   ],
+   "c": [
+    33.501,
+    36.245
+   ],
+   "approx": true
+  },
+  {
+   "id": "mezzeh_east_villas",
+   "gov": "damascus",
+   "kind": "area",
+   "ar": "فيلات شرقية",
+   "en": "Mezzeh Eastern Villas",
+   "parent": "mezzeh",
+   "aliases": [
+    "الفيلات الشرقية",
+    "مزة فيلات شرقية",
+    "Eastern Villas"
+   ],
+   "c": [
+    33.499,
+    36.26
+   ],
+   "approx": true
+  },
+  {
+   "id": "mezzeh_86",
+   "gov": "damascus",
+   "kind": "area",
+   "ar": "مزة 86",
+   "en": "Mezzeh 86",
+   "parent": "mezzeh",
+   "aliases": [
+    "المزة 86",
+    "مزه 86",
+    "Mezzeh 86"
+   ],
+   "c": [
+    33.503,
+    36.24
+   ],
+   "approx": true
+  },
+  {
+   "id": "sheikh_saad",
+   "gov": "damascus",
+   "kind": "area",
+   "ar": "الشيخ سعد",
+   "en": "Sheikh Saad",
+   "parent": "mezzeh",
+   "aliases": [
+    "شيخ سعد",
+    "Sheikh Saad"
+   ],
+   "c": [
+    33.5,
+    36.262
+   ],
+   "approx": true
+  },
+  {
+   "id": "douma",
+   "gov": "rural",
+   "kind": "city",
+   "ar": "دوما",
+   "en": "Douma",
+   "group": "douma_area",
+   "aliases": [
+    "Duma",
+    "Doma"
+   ],
+   "c": [
+    33.572,
+    36.402
+   ],
+   "approx": true
+  },
+  {
+   "id": "harasta",
+   "gov": "rural",
+   "kind": "city",
+   "ar": "حرستا",
+   "en": "Harasta",
+   "group": "douma_area",
+   "aliases": [
+    "Harstā",
+    "Harista"
+   ],
+   "c": [
+    33.558,
+    36.365
+   ],
+   "approx": true
+  },
+  {
+   "id": "arbin",
+   "gov": "rural",
+   "kind": "city",
+   "ar": "عربين",
+   "en": "Arbin",
+   "group": "douma_area",
+   "aliases": [
+    "Erbin",
+    "Irbin"
+   ],
+   "c": [
+    33.542,
+    36.37
+   ],
+   "approx": true
+  },
+  {
+   "id": "zamalka",
+   "gov": "rural",
+   "kind": "city",
+   "ar": "زملكا",
+   "en": "Zamalka",
+   "group": "douma_area",
+   "aliases": [
+    "Zamalkah",
+    "Zamalka"
+   ],
+   "c": [
+    33.53,
+    36.36
+   ],
+   "approx": true
+  },
+  {
+   "id": "ein_tarma",
+   "gov": "rural",
+   "kind": "city",
+   "ar": "عين ترما",
+   "en": "Ein Tarma",
+   "group": "douma_area",
+   "aliases": [
+    "عين ترما",
+    "Ain Tarma",
+    "Ayn Tarma"
+   ],
+   "c": [
+    33.515,
+    36.36
+   ],
+   "approx": true
+  },
+  {
+   "id": "madyara",
+   "gov": "rural",
+   "kind": "city",
+   "ar": "مديرا",
+   "en": "Madyara",
+   "group": "douma_area",
+   "aliases": [
+    "مديرة",
+    "Mudayra",
+    "Mdeira",
+    "Madeira"
+   ],
+   "c": [
+    33.569,
+    36.382
+   ],
+   "approx": true
+  },
+  {
+   "id": "mesraba",
+   "gov": "rural",
+   "kind": "city",
+   "ar": "مسرابا",
+   "en": "Mesraba",
+   "group": "douma_area",
+   "aliases": [
+    "Misraba",
+    "Mesrabah"
+   ],
+   "c": [
+    33.555,
+    36.395
+   ],
+   "approx": true
+  },
+  {
+   "id": "kafr_batna",
+   "gov": "rural",
+   "kind": "city",
+   "ar": "كفربطنا",
+   "en": "Kafr Batna",
+   "group": "douma_area",
+   "aliases": [
+    "كفر بطنا",
+    "Kafarbatna",
+    "Kfar Batna"
+   ],
+   "c": [
+    33.515,
+    36.375
+   ],
+   "approx": true
+  },
+  {
+   "id": "saqba",
+   "gov": "rural",
+   "kind": "city",
+   "ar": "سقبا",
+   "en": "Saqba",
+   "group": "douma_area",
+   "aliases": [
+    "Saqbā",
+    "Sakba"
+   ],
+   "c": [
+    33.525,
+    36.38
+   ],
+   "approx": true
+  },
+  {
+   "id": "hamouriyah",
+   "gov": "rural",
+   "kind": "city",
+   "ar": "حمورية",
+   "en": "Hamouriyah",
+   "group": "douma_area",
+   "aliases": [
+    "حموريه",
+    "Hamouria",
+    "Hamuriyah"
+   ],
+   "c": [
+    33.53,
+    36.39
+   ],
+   "approx": true
+  },
+  {
+   "id": "beit_sawa",
+   "gov": "rural",
+   "kind": "city",
+   "ar": "بيت سوى",
+   "en": "Beit Sawa",
+   "group": "douma_area",
+   "aliases": [
+    "بيت سوا",
+    "Beit Siwa",
+    "Bayt Sawa"
+   ],
+   "c": [
+    33.51,
+    36.4
+   ],
+   "approx": true
+  },
+  {
+   "id": "jaramana",
+   "gov": "rural",
+   "kind": "city",
+   "ar": "جرمانا",
+   "en": "Jaramana",
+   "group": "east_south",
+   "aliases": [
+    "Jaramanah",
+    "Jeramana",
+    "Garamana"
+   ],
+   "c": [
+    33.487,
+    36.346
+   ],
+   "approx": true
+  },
+  {
+   "id": "sahnaya",
+   "gov": "rural",
+   "kind": "city",
+   "ar": "صحنايا",
+   "en": "Sahnaya",
+   "group": "east_south",
+   "aliases": [
+    "صحنايا البلد",
+    "Sahnaya",
+    "Sehnaya"
+   ],
+   "c": [
+    33.426,
+    36.268
+   ],
+   "approx": true
+  },
+  {
+   "id": "ashrafiyat_sahnaya",
+   "gov": "rural",
+   "kind": "city",
+   "ar": "أشرفية صحنايا",
+   "en": "Ashrafiyat Sahnaya",
+   "group": "east_south",
+   "aliases": [
+    "اشرفية صحنايا",
+    "الأشرفية صحنايا",
+    "Ashrafiyet Sahnaya"
+   ],
+   "c": [
+    33.45,
+    36.26
+   ],
+   "approx": true
+  },
+  {
+   "id": "darayya",
+   "gov": "rural",
+   "kind": "city",
+   "ar": "داريا",
+   "en": "Darayya",
+   "group": "east_south",
+   "aliases": [
+    "Daraya",
+    "Dariya"
+   ],
+   "c": [
+    33.458,
+    36.235
+   ],
+   "approx": true
+  },
+  {
+   "id": "moadamiyah",
+   "gov": "rural",
+   "kind": "city",
+   "ar": "معضمية الشام",
+   "en": "Moadamiyah",
+   "group": "east_south",
+   "aliases": [
+    "المعضمية",
+    "معضمية",
+    "Muadamiyat al-Sham",
+    "Moadamiya"
+   ],
+   "c": [
+    33.46,
+    36.2
+   ],
+   "approx": true
+  },
+  {
+   "id": "jdeidet_artouz",
+   "gov": "rural",
+   "kind": "city",
+   "ar": "جديدة عرطوز",
+   "en": "Jdeidet Artouz",
+   "group": "east_south",
+   "aliases": [
+    "جديدة عرطوز البلد",
+    "Jdeidat Artouz",
+    "Judaydat Artuz"
+   ],
+   "c": [
+    33.43,
+    36.175
+   ],
+   "approx": true
+  },
+  {
+   "id": "artouz",
+   "gov": "rural",
+   "kind": "city",
+   "ar": "عرطوز",
+   "en": "Artouz",
+   "group": "east_south",
+   "aliases": [
+    "Artuz"
+   ],
+   "c": [
+    33.44,
+    36.165
+   ],
+   "approx": true
+  },
+  {
+   "id": "qatana",
+   "gov": "rural",
+   "kind": "city",
+   "ar": "قطنا",
+   "en": "Qatana",
+   "group": "east_south",
+   "aliases": [
+    "Qatanā",
+    "Katana"
+   ],
+   "c": [
+    33.438,
+    36.079
+   ],
+   "approx": true
+  },
+  {
+   "id": "kisweh",
+   "gov": "rural",
+   "kind": "city",
+   "ar": "الكسوة",
+   "en": "Kisweh",
+   "group": "east_south",
+   "aliases": [
+    "Al-Kiswah",
+    "Kiswa",
+    "Kisweh"
+   ],
+   "c": [
+    33.358,
+    36.24
+   ],
+   "approx": true,
+   "strict": true,
+   "note": "«الكسوة» also means the finishing of an apartment in ads; counted only with a location context (e.g. «في الكسوة»)."
+  },
+  {
+   "id": "sbeineh",
+   "gov": "rural",
+   "kind": "city",
+   "ar": "السبينة",
+   "en": "Sbeineh",
+   "group": "east_south",
+   "aliases": [
+    "سبينة",
+    "Sbeina",
+    "Al-Sbeineh"
+   ],
+   "c": [
+    33.432,
+    36.29
+   ],
+   "approx": true
+  },
+  {
+   "id": "hajar_aswad",
+   "gov": "rural",
+   "kind": "city",
+   "ar": "الحجر الأسود",
+   "en": "Hajar Aswad",
+   "group": "east_south",
+   "aliases": [
+    "حجر الأسود",
+    "الحجر الاسود",
+    "Al-Hajar al-Aswad"
+   ],
+   "c": [
+    33.46,
+    36.305
+   ],
+   "approx": true
+  },
+  {
+   "id": "babbila",
+   "gov": "rural",
+   "kind": "city",
+   "ar": "ببيلا",
+   "en": "Babbila",
+   "group": "east_south",
+   "aliases": [
+    "Babila",
+    "Bibila"
+   ],
+   "c": [
+    33.472,
+    36.32
+   ],
+   "approx": true
+  },
+  {
+   "id": "yalda",
+   "gov": "rural",
+   "kind": "city",
+   "ar": "يلدا",
+   "en": "Yalda",
+   "group": "east_south",
+   "aliases": [
+    "Yelda"
+   ],
+   "c": [
+    33.465,
+    36.315
+   ],
+   "approx": true
+  },
+  {
+   "id": "beit_sahm",
+   "gov": "rural",
+   "kind": "city",
+   "ar": "بيت سحم",
+   "en": "Beit Sahm",
+   "group": "east_south",
+   "aliases": [
+    "Bayt Sahm"
+   ],
+   "c": [
+    33.455,
+    36.33
+   ],
+   "approx": true
+  },
+  {
+   "id": "aqraba",
+   "gov": "rural",
+   "kind": "city",
+   "ar": "عقربا",
+   "en": "Aqraba",
+   "group": "east_south",
+   "aliases": [
+    "Aqrabaa",
+    "Akraba"
+   ],
+   "c": [
+    33.453,
+    36.35
+   ],
+   "approx": true
+  },
+  {
+   "id": "jimraya",
+   "gov": "rural",
+   "kind": "city",
+   "ar": "جمرايا",
+   "en": "Jimraya",
+   "group": "west",
+   "aliases": [
+    "جمرايا",
+    "Jamraya",
+    "Jemraya"
+   ],
+   "c": [
+    33.54,
+    36.207
+   ],
+   "approx": true
+  },
+  {
+   "id": "jdeidet_shibani",
+   "gov": "rural",
+   "kind": "city",
+   "ar": "جديدة الشيباني",
+   "en": "Jdeidet al-Shibani",
+   "group": "west",
+   "aliases": [
+    "جديدة الشيباني",
+    "Jdeidet Shibani"
+   ],
+   "c": [
+    33.54,
+    36.17
+   ],
+   "approx": true,
+   "note": "Approximate position; verify with the Geo check workflow."
+  },
+  {
+   "id": "ashrafiyat_wadi",
+   "gov": "rural",
+   "kind": "city",
+   "ar": "أشرفية الوادي",
+   "en": "Ashrafiyat al-Wadi",
+   "group": "west",
+   "aliases": [
+    "اشرفية الوادي",
+    "Ashrafiyet al-Wadi"
+   ],
+   "c": [
+    33.543,
+    36.21
+   ],
+   "approx": true
+  },
+  {
+   "id": "qudsaya",
+   "gov": "rural",
+   "kind": "city",
+   "ar": "قدسيا",
+   "en": "Qudsaya",
+   "group": "west",
+   "aliases": [
+    "Qudssaya",
+    "Kudsaya",
+    "Qodsaya"
+   ],
+   "c": [
+    33.544,
+    36.237
+   ],
+   "approx": true
+  },
+  {
+   "id": "hamah",
+   "gov": "rural",
+   "kind": "city",
+   "ar": "الهامة",
+   "en": "Al-Hamah",
+   "group": "west",
+   "aliases": [
+    "هامة",
+    "الهامه",
+    "Al-Hama",
+    "Hameh"
+   ],
+   "c": [
+    33.556,
+    36.221
+   ],
+   "approx": true
+  },
+  {
+   "id": "yaafour",
+   "gov": "rural",
+   "kind": "city",
+   "ar": "يعفور",
+   "en": "Yaafour",
+   "group": "west",
+   "aliases": [
+    "Yafour",
+    "Yaafur",
+    "Ya'fur"
+   ],
+   "c": [
+    33.53,
+    36.09
+   ],
+   "approx": true
+  },
+  {
+   "id": "saboura",
+   "gov": "rural",
+   "kind": "city",
+   "ar": "الصبورة",
+   "en": "Al-Saboura",
+   "group": "west",
+   "aliases": [
+    "صبورة",
+    "Sabboura",
+    "Saboura"
+   ],
+   "c": [
+    33.52,
+    36.13
+   ],
+   "approx": true
+  },
+  {
+   "id": "zabadani",
+   "gov": "rural",
+   "kind": "city",
+   "ar": "الزبداني",
+   "en": "Zabadani",
+   "group": "west",
+   "aliases": [
+    "زبداني",
+    "Al-Zabadani"
+   ],
+   "c": [
+    33.725,
+    36.1
+   ],
+   "approx": true
+  },
+  {
+   "id": "bloudan",
+   "gov": "rural",
+   "kind": "city",
+   "ar": "بلودان",
+   "en": "Bloudan",
+   "group": "west",
+   "aliases": [
+    "Bludan"
+   ],
+   "c": [
+    33.73,
+    36.13
+   ],
+   "approx": true
+  },
+  {
+   "id": "madaya",
+   "gov": "rural",
+   "kind": "city",
+   "ar": "مضايا",
+   "en": "Madaya",
+   "group": "west",
+   "aliases": [
+    "Madaya"
+   ],
+   "c": [
+    33.688,
+    36.096
+   ],
+   "approx": true
+  },
+  {
+   "id": "serghaya",
+   "gov": "rural",
+   "kind": "city",
+   "ar": "سرغايا",
+   "en": "Serghaya",
+   "group": "west",
+   "aliases": [
+    "Sarghaya"
+   ],
+   "c": [
+    33.81,
+    36.16
+   ],
+   "approx": true
+  },
+  {
+   "id": "nabk",
+   "gov": "rural",
+   "kind": "city",
+   "ar": "النبك",
+   "en": "Al-Nabk",
+   "group": "north",
+   "aliases": [
+    "نبك",
+    "Nabek",
+    "Al Nabek"
+   ],
+   "c": [
+    34.024,
+    36.729
+   ],
+   "approx": true
+  },
+  {
+   "id": "deir_atiyah",
+   "gov": "rural",
+   "kind": "city",
+   "ar": "دير عطية",
+   "en": "Deir Atiyah",
+   "group": "north",
+   "aliases": [
+    "دير عطيه",
+    "Deir Attiyeh",
+    "Dayr Atiyah"
+   ],
+   "c": [
+    34.09,
+    36.77
+   ],
+   "approx": true
+  },
+  {
+   "id": "qarah",
+   "gov": "rural",
+   "kind": "city",
+   "ar": "قارة",
+   "en": "Qarah",
+   "group": "north",
+   "aliases": [
+    "Qara",
+    "Kara"
+   ],
+   "c": [
+    34.16,
+    36.74
+   ],
+   "approx": true,
+   "strict": true
+  },
+  {
+   "id": "yabroud",
+   "gov": "rural",
+   "kind": "city",
+   "ar": "يبرود",
+   "en": "Yabroud",
+   "group": "north",
+   "aliases": [
+    "Yabrud"
+   ],
+   "c": [
+    33.967,
+    36.658
+   ],
+   "approx": true
+  },
+  {
+   "id": "rankous",
+   "gov": "rural",
+   "kind": "city",
+   "ar": "رنكوس",
+   "en": "Rankous",
+   "group": "north",
+   "aliases": [
+    "Rankus"
+   ],
+   "c": [
+    33.75,
+    36.4
+   ],
+   "approx": true
+  },
+  {
+   "id": "assal_alward",
+   "gov": "rural",
+   "kind": "city",
+   "ar": "عسال الورد",
+   "en": "Assal al-Ward",
+   "group": "north",
+   "aliases": [
+    "Assal Al Ward",
+    "Asal al-Ward"
+   ],
+   "c": [
+    33.856,
+    36.411
+   ],
+   "approx": true
+  },
+  {
+   "id": "maaloula",
+   "gov": "rural",
+   "kind": "city",
+   "ar": "معلولا",
+   "en": "Maaloula",
+   "group": "north",
+   "aliases": [
+    "Ma'loula",
+    "Maalula"
+   ],
+   "c": [
+    33.844,
+    36.546
+   ],
+   "approx": true
+  },
+  {
+   "id": "jirud",
+   "gov": "rural",
+   "kind": "city",
+   "ar": "جيرود",
+   "en": "Jirud",
+   "group": "north",
+   "aliases": [
+    "Jayroud",
+    "Jairoud"
+   ],
+   "c": [
+    33.808,
+    36.74
+   ],
+   "approx": true
+  },
+  {
+   "id": "dahiyat_qudsaya",
+   "gov": "rural",
+   "kind": "city",
+   "ar": "ضاحية قدسيا",
+   "en": "Dahiyat Qudsaya",
+   "group": "west",
+   "aliases": [
+    "ضاحيه قدسيا",
+    "Qudsaya Suburb"
+   ],
+   "c": [
+    33.548,
+    36.249
+   ],
+   "approx": true
+  },
+  {
+   "id": "tall",
+   "gov": "rural",
+   "kind": "city",
+   "ar": "التل",
+   "en": "Al-Tall",
+   "group": "north",
+   "aliases": [
+    "مدينة التل",
+    "Al-Tal",
+    "Tal Mneen"
+   ],
+   "c": [
+    33.61,
+    36.31
+   ],
+   "approx": true,
+   "strict": true
+  },
+  {
+   "id": "saydnaya",
+   "gov": "rural",
+   "kind": "city",
+   "ar": "صيدنايا",
+   "en": "Saydnaya",
+   "group": "north",
+   "aliases": [
+    "Sednaya",
+    "Seidnaya"
+   ],
+   "c": [
+    33.695,
+    36.378
+   ],
+   "approx": true
+  },
+  {
+   "id": "adra",
+   "gov": "rural",
+   "kind": "city",
+   "ar": "عدرا",
+   "en": "Adra",
+   "group": "douma_area",
+   "aliases": [
+    "عدرا البلد",
+    "Adra"
+   ],
+   "c": [
+    33.6,
+    36.48
+   ],
+   "approx": true
+  },
+  {
+   "id": "adra_omaliya",
+   "gov": "rural",
+   "kind": "city",
+   "ar": "عدرا العمالية",
+   "en": "Adra Al-Omaliya",
+   "group": "douma_area",
+   "aliases": [
+    "توسع عدرا العمالية",
+    "Adra Labor City",
+    "Adra Workers City"
+   ],
+   "c": [
+    33.63,
+    36.52
+   ],
+   "approx": true
+  },
+  {
+   "id": "jdeidet_wadi",
+   "gov": "rural",
+   "kind": "city",
+   "ar": "جديدة الوادي",
+   "en": "Jdeidet al-Wadi",
+   "group": "west",
+   "aliases": [
+    "Jdeidet Wadi"
+   ],
+   "c": [
+    33.55,
+    36.19
+   ],
+   "approx": true
+  },
+  {
+   "id": "hteita_turkman",
+   "gov": "rural",
+   "kind": "city",
+   "ar": "حتيتة التركمان",
+   "en": "Hteitet al-Turkman",
+   "group": "east_south",
+   "aliases": [
+    "حتيته التركمان"
+   ],
+   "c": [
+    33.47,
+    36.38
+   ],
+   "approx": true
+  },
+  {
+   "id": "qudsaya_khayatin",
+   "gov": "rural",
+   "kind": "city",
+   "ar": "خياطين",
+   "en": "Khayatin (Qudsaya)",
+   "group": "west",
+   "aliases": [
+    "قدسيا خياطين"
+   ],
+   "c": [
+    33.545,
+    36.23
+   ],
+   "approx": true
+  },
+  {
+   "id": "jaramana_wahda",
+   "gov": "rural",
+   "kind": "area",
+   "ar": "حي الوحدة",
+   "en": "Al-Wahda (Jaramana)",
+   "parent": "jaramana",
+   "aliases": [
+    "الوحدة جرمانا"
+   ],
+   "c": [
+    33.49,
+    36.35
+   ],
+   "approx": true
+  },
+  {
+   "id": "jaramana_kabbas",
+   "gov": "rural",
+   "kind": "area",
+   "ar": "الكباس",
+   "en": "Al-Kabbas (Jaramana)",
+   "parent": "jaramana",
+   "aliases": [
+    "كباس"
+   ],
+   "c": [
+    33.495,
+    36.34
+   ],
+   "approx": true
+  },
+  {
+   "id": "jaramana_karm_samadi",
+   "gov": "rural",
+   "kind": "area",
+   "ar": "كرم صمادي",
+   "en": "Karm Samadi (Jaramana)",
+   "parent": "jaramana",
+   "aliases": [
+    "كرم الصمادي"
+   ],
+   "c": [
+    33.485,
+    36.35
+   ],
+   "approx": true
+  },
+  {
+   "id": "jaramana_rawda",
+   "gov": "rural",
+   "kind": "area",
+   "ar": "الروضة جرمانا",
+   "en": "Al-Rawda (Jaramana)",
+   "parent": "jaramana",
+   "aliases": [
+    "حي الروضة جرمانا"
+   ],
+   "c": [
+    33.488,
+    36.342
+   ],
+   "approx": true
+  },
+  {
+   "id": "sahnaya_old",
+   "gov": "rural",
+   "kind": "area",
+   "ar": "صحنايا البلد",
+   "en": "Sahnaya Old Town",
+   "parent": "sahnaya",
+   "aliases": [],
+   "c": [
+    33.426,
+    36.268
+   ],
+   "approx": true
+  },
+  {
+   "id": "sahnaya_new",
+   "gov": "rural",
+   "kind": "area",
+   "ar": "التنظيم الجديد صحنايا",
+   "en": "Sahnaya New Zone",
+   "parent": "sahnaya",
+   "aliases": [
+    "صحنايا التنظيم الجديد",
+    "التنظيم الجديد"
+   ],
+   "c": [
+    33.43,
+    36.265
+   ],
+   "approx": true
+  },
+  {
+   "id": "hamah_khabouri",
+   "gov": "rural",
+   "kind": "area",
+   "ar": "الخابوري",
+   "en": "Al-Khabouri (Al-Hamah)",
+   "parent": "hamah",
+   "aliases": [
+    "الهامة الخابوري"
+   ],
+   "c": [
+    33.555,
+    36.215
+   ],
+   "approx": true
+  }
+ ]
+}

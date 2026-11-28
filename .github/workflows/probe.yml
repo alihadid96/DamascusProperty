@@ -1,0 +1,30 @@
+name: Probe site
+# Admin/dev tool: fetches pages (and their robots.txt) into the `probe` branch so
+# connector selectors can be written against the real HTML.
+on:
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: "space-separated URLs"
+        required: true
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          URLS: ${{ inputs.urls }}
+        run: |
+          mkdir out && cd out
+          i=0
+          for u in $URLS; do
+            i=$((i+1))
+            host=$(echo "$u" | awk -F/ '{print $1"//"$3}')
+            curl -sSL -m 40 -A "DamascusPropertyBot/1.0 (+https://github.com/${{ github.repository }})" -D h$i.txt -o p$i.html "$u" || echo "fail $u" > p$i.html
+            curl -sSL -m 20 -A "DamascusPropertyBot/1.0" -o r$i.txt "$host/robots.txt" || true
+            echo "$i $u" >> index.txt
+          done
+          git init -q -b probe && git config user.name ci && git config user.email ci@users.noreply.github.com
+          git add -A && git commit -q -m probe
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" probe:probe

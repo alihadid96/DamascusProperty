@@ -1,0 +1,56 @@
+{
+ "version": 1,
+ "types": {
+  "apartment": {"ar": "شقة", "en": "Apartment", "terms": ["شقة", "شقه", "شقق", "دوبلكس", "دوبلوكس", "روف", "ستوديو", "استوديو", "apartment", "flat", "duplex", "studio", "penthouse"]},
+  "house": {"ar": "منزل / بيت", "en": "House", "terms": ["منزل", "بيت عربي", "بيت", "دار عربية", "دار", "منزل مستقل", "house", "home", "arabic house"]},
+  "villa": {"ar": "فيلا", "en": "Villa", "terms": ["فيلا", "فيلة", "فلة", "فيلات", "قصر", "villa"]},
+  "land": {"ar": "أرض", "en": "Land", "terms": ["أرض", "ارض", "قطعة أرض", "قطعة ارض", "محضر", "دونم", "عقار زراعي", "land", "plot", "lot"]},
+  "farm": {"ar": "مزرعة", "en": "Farm", "terms": ["مزرعة", "مزرعه", "بستان", "farm", "orchard"]},
+  "building": {"ar": "بناء كامل", "en": "Building", "terms": ["بناء كامل", "بناية", "عمارة", "بناء مؤلف", "بناء من", "building"]},
+  "commercial": {"ar": "تجاري", "en": "Commercial", "terms": ["محل", "محل تجاري", "مكتب", "مستودع", "معرض", "صالة", "مطعم", "فندق", "عيادة", "shop", "store", "office", "warehouse", "showroom", "commercial"]}
+ },
+ "deeds": {
+  "green_tapu": {"ar": "طابو أخضر", "en": "Green title deed (tapu)", "terms": ["طابو اخضر", "طابو أخضر", "طابو أخضر نظامي", "green tapu"]},
+  "tapu": {"ar": "طابو", "en": "Title deed (tapu)", "terms": ["طابو", "سند ملكية", "tapu", "title deed"]},
+  "court": {"ar": "حكم محكمة", "en": "Court judgment", "terms": ["حكم محكمة", "حكم محكمه", "حكم قضائي", "court judgment"]},
+  "notary": {"ar": "وكالة كاتب بالعدل", "en": "Notary power of attorney", "terms": ["كاتب بالعدل", "كاتب عدل", "وكالة كاتب", "وكالة غير قابلة للعزل", "وكالة عامة"]},
+  "shares": {"ar": "أسهم", "en": "Shares (أسهم)", "terms": ["اسهم", "أسهم", "سهم", "شيوع", "على الشيوع"]},
+  "association": {"ar": "جمعية سكنية", "en": "Housing association", "terms": ["جمعية سكنية", "عقد جمعية", "جمعية تعاونية", "سكن شبابي", "مؤسسة الإسكان", "مؤسسة الاسكان"]},
+  "temporary_register": {"ar": "سجل مؤقت", "en": "Temporary register", "terms": ["سجل مؤقت", "السجل المؤقت"]},
+  "farmland_title": {"ar": "طابو زراعي", "en": "Agricultural title", "terms": ["طابو زراعي", "ملكية زراعية"]},
+  "informal": {"ar": "مخالفة / بدون ترخيص", "en": "Informal / unlicensed", "terms": ["مخالفة", "مخالف", "عشوائيات", "بدون ترخيص", "غير مرخص", "مخالفات"]},
+  "sale_contract": {"ar": "عقد بيع", "en": "Sale contract only", "terms": ["عقد بيع", "عقد بيع قطعي", "عقد بيع عادي"]}
+ },
+ "finishes": {
+  "super_deluxe": {"ar": "سوبر ديلوكس", "en": "Super deluxe", "terms": ["سوبر ديلوكس", "سوبر دولوكس", "سوبرديلوكس", "سوبر لوكس", "super deluxe"]},
+  "deluxe": {"ar": "ديلوكس", "en": "Deluxe", "terms": ["ديلوكس", "دولوكس", "ديلكس", "لوكس", "deluxe"]},
+  "finished": {"ar": "مكسية", "en": "Finished", "terms": ["مكسية", "مكسيه", "كسوة جيدة", "كسوة نظامية", "كسوة عادية", "جاهزة للسكن", "finished"]},
+  "renovated": {"ar": "مجددة", "en": "Renovated", "terms": ["كسوة جديدة", "مجددة", "مرممة", "مرممه", "تم تجديدها", "renovated"]},
+  "needs_renovation": {"ar": "بحاجة لترميم", "en": "Needs renovation", "terms": ["بحاجة ترميم", "بحاجة لترميم", "بحاجة صيانة", "كسوة قديمة", "قديمة", "needs renovation"]},
+  "unfinished": {"ar": "على العضم", "en": "Unfinished (shell)", "terms": ["على العضم", "عالعضم", "ع العضم", "عضم", "على الهيكل", "بدون كسوة", "غير مكسية", "unfinished", "shell"]},
+  "under_construction": {"ar": "قيد الإنشاء", "en": "Under construction", "terms": ["قيد الانشاء", "قيد الإنشاء", "قيد البناء", "على المخطط", "off plan"]}
+ },
+ "synonyms": [
+  ["شقة", "شقه", "شقق", "apartment", "flat"],
+  ["منزل", "بيت", "دار", "house", "home"],
+  ["فيلا", "فيلة", "فلة", "villa"],
+  ["ارض", "أرض", "قطعة", "محضر", "land", "plot"],
+  ["محل", "محل تجاري", "shop", "store"],
+  ["مكتب", "office"],
+  ["مزرعة", "farm"],
+  ["طابو", "tapu", "title deed"],
+  ["مفروشة", "مفروشه", "مع الفرش", "furnished"],
+  ["سوبر ديلوكس", "super deluxe"],
+  ["ديلوكس", "deluxe"],
+  ["عالعضم", "على العضم", "عضم", "unfinished", "shell"],
+  ["مصعد", "اسانسير", "elevator", "lift"],
+  ["كراج", "موقف سيارة", "garage", "parking"],
+  ["حديقة", "جنينة", "garden"],
+  ["طاقة شمسية", "الواح شمسية", "solar"],
+  ["اطلالة", "إطلالة", "مطلة", "فيو", "view"],
+  ["دوبلكس", "duplex"],
+  ["روف", "roof", "penthouse"],
+  ["تراس", "terrace"],
+  ["برندة", "بلكون", "شرفة", "balcony"]
+ ]
+}
