@@ -440,11 +440,11 @@ fun ContactSection(d: PropertyDetail, s: Str) {
             fontSize = 13.sp, color = Muted)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             phones.forEach { p ->
-                AssistChip(onClick = { ctx.startActivity(Intent(Intent.ACTION_DIAL, Uri.parse("tel:$p"))) }, label = { Text(p) },
+                AssistChip(onClick = { ctx.startActivity(Intent(Intent.ACTION_DIAL, Uri.parse("tel:$p"))) }, label = { Text("\u200E" + p) },
                     leadingIcon = { Icon(Icons.Filled.Call, null, Modifier.size(16.dp)) })
             }
             wa.forEach { p ->
-                AssistChip(onClick = { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://wa.me/" + p.trimStart('+')))) }, label = { Text("WhatsApp $p") })
+                AssistChip(onClick = { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://wa.me/" + p.trimStart('+')))) }, label = { Text("WhatsApp \u200E$p") })
             }
             tg.forEach { h ->
                 AssistChip(onClick = { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://t.me/$h"))) }, label = { Text("Telegram @$h") })

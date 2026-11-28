@@ -138,7 +138,8 @@ fun MarketScreen(vm: MainViewModel, key: String, nav: (String) -> Unit, back: ()
                     StatTile(s.t("Active ads", "إعلانات نشطة"), s.n(st.n), Modifier.fillMaxWidth(0.48f))
                     StatTile(s.t("Median asking price", "وسيط السعر المطلوب"), s.compact(st.price.med), Modifier.fillMaxWidth(0.48f), sub = s.t("${st.usdN} with a USD price", "${st.usdN} بسعر بالدولار"))
                     StatTile(s.t("Average asking price", "متوسط السعر المطلوب"), s.compact(st.price.avg), Modifier.fillMaxWidth(0.48f))
-                    StatTile(s.t("Lowest / highest", "الأدنى / الأعلى"), "${s.compact(st.price.min)} / ${s.compact(st.price.max)}", Modifier.fillMaxWidth(0.48f))
+                    StatTile(s.t("Lowest asking price", "أدنى سعر مطلوب"), s.compact(st.price.min), Modifier.fillMaxWidth(0.48f))
+                    StatTile(s.t("Highest asking price", "أعلى سعر مطلوب"), s.compact(st.price.max), Modifier.fillMaxWidth(0.48f))
                     StatTile(s.t("Avg price per m²", "متوسط سعر المتر"), st.ppm2.avg?.let { "$" + s.n(it) } ?: "—", Modifier.fillMaxWidth(0.48f), sub = s.t("median ", "الوسيط ") + (st.ppm2Med?.let { "$" + s.n(it) } ?: "—"))
                     StatTile(s.t("Average size", "متوسط المساحة"), st.areaAvg?.let { "${s.n(it)} ${s.t("m²", "م²")}" } ?: "—", Modifier.fillMaxWidth(0.48f))
                     StatTile(s.t("On several platforms", "على عدة منصات"), s.n(st.dups), Modifier.fillMaxWidth(0.48f))
@@ -160,7 +161,9 @@ fun MarketScreen(vm: MainViewModel, key: String, nav: (String) -> Unit, back: ()
                 Bars(st.types.entries.sortedByDescending { it.value }.map { (vm.lex.type(it.key, s.ar) ?: s.t("Unknown", "غير محدد")) to it.value.toDouble() })
                 SectionHeader(s.t("Most common sizes (m²)", "المساحات الأكثر شيوعاً (م²)"))
                 val order = listOf("<60", "60-90", "90-120", "120-160", "160-220", "220+")
-                Bars(order.filter { st.sizes.containsKey(it) }.map { it to (st.sizes[it] ?: 0).toDouble() }, color = MaterialTheme.colorScheme.primary)
+                Bars(order.filter { st.sizes.containsKey(it) }.map { k ->
+                    (when (k) { "<60" -> s.t("under 60", "أقل من 60"); "220+" -> s.t("220 and over", "220 فأكثر"); else -> "\u200E" + k }) to (st.sizes[k] ?: 0).toDouble()
+                }, color = MaterialTheme.colorScheme.primary)
             }
             val drops = mine.filter { it.drop != null }.sortedByDescending { parseTime(it.dropAt) }.take(10)
             if (drops.isNotEmpty()) {
@@ -221,7 +224,7 @@ fun RegionScreen(vm: MainViewModel, gov: String, nav: (String) -> Unit, back: ()
                     StatTile(s.t("Median price", "وسيط السعر"), s.compact(st?.price?.med), Modifier.weight(1f))
                     StatTile(s.t("Median $/m²", "وسيط سعر المتر"), st?.ppm2Med?.let { "$" + s.n(it) } ?: "—", Modifier.weight(1f))
                 }
-                Row(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FlowRow(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedButton(onClick = { vm.searchWith(SearchSpec(filters = Filters(gov = gov, currency = settings?.currency ?: "USD"))); nav("search") }) {
                         Text(s.t("Search here", "ابحث هنا"))
                     }
