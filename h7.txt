@@ -1,0 +1,23 @@
+HTTP/2 200 
+date: Sat, 28 Nov 2026 10:53:22 GMT
+content-type: text/html; charset=UTF-8
+server: cloudflare
+x-dns-prefetch-control: on
+link: <https://tamalk.com/wp-json/>; rel="https://api.w.org/", <https://tamalk.com/wp-json/wp/v2/property/11672>; rel="alternate"; title="JSON"; type="application/json", <https://tamalk.com/?p=11672>; rel=shortlink
+x-litespeed-tag: 360_property,360_URL.8928cbdae6a6663bdb80d7ba7cac20db,360_Po.11672,360_guest,360_,360_VPI.a1fa934969d745b5ef2c2d400211f3fa,360_MIN.424eb286721fbbc0a2d830612b9cfa23.css,360_MIN.31ed29e81cdec5e124e9572429f6343c.js
+strict-transport-security: max-age=31536000; includeSubDomains
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+x-xss-protection: 1; mode=block
+referrer-policy: strict-origin-when-cross-origin
+permissions-policy: camera=(), microphone=(), geolocation=()
+cache-control: max-age=7200
+expires: Sat, 28 Nov 2026 12:53:22 GMT
+vary: Accept-Encoding
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+host-header: c2hhcmVkLmJsdWVob3N0LmNvbQ==
+cf-cache-status: DYNAMIC
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=k4RgFF02FfDvBraX6hQZtV4fzwAz2omq0SkjyP0%2BJsJUnpJQYMd5oxbwEVafjPcB3fUXfLVamUlifI3AGCjEYo%2FoHu8E3atfBRxTp11tovymsIVWAB8wsO8BmOtb"}]}
+cf-ray: a618d4176b30f858-ORD
+alt-svc: h3=":443"; ma=86400
+

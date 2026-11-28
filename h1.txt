@@ -1,0 +1,23 @@
+HTTP/2 200 
+date: Sat, 28 Nov 2026 10:53:16 GMT
+content-type: text/html; charset=UTF-8
+server: cloudflare
+vary: Accept-Encoding
+cache-control: max-age=0, must-revalidate, no-cache, no-store, private
+pragma: no-cache
+expires: Fri, 01 Jan 1990 00:00:00 GMT
+set-cookie: XSRF-TOKEN=eyJpdiI6IncwRnU4TDIvSi9sSUswcFBZcnBPUEE9PSIsInZhbHVlIjoic3F0SENhcExXUnlMdWNzWjlScnFSZUcwZWJ0cFFjVHJhUWtsUTVTUTc0V1U0a3FqOWw2aCtvNWN1ZUV5Qng2a0hlT3M3Mng2cjV6TXNtQk93N2d0eVRnZFdRblBFRlp2dXQ2anEvT2ZEV25FajNlZHA5T210dGxKWld2NzRLdWkiLCJtYWMiOiIzYzk1MDhiYzk5ZDQ3Y2ZjMGE1MTAzYTUxZDhmNTQxNTA3NzViZGFkZDQyZjIyNWVmMmNhYWRhOWJmMTkyYmNlIiwidGFnIjoiIn0%3D; expires=Mon, 28 Dec 2026 10:53:16 GMT; Max-Age=2592000; path=/; secure; samesite=lax
+set-cookie: mns_doshysh_session=eyJpdiI6IktKeTd1TjNaUGhlYWtBZlU3VW9mdlE9PSIsInZhbHVlIjoibUN5TERnbDJHVVZadWlIRnJ2MWZiVzV3cC9UTlJlMkNuS2ZOYlZ4dnNzbVp6Mmh0RXRnalh4dHZYWDJmSXpQWXpCUlNtRGhxU3kyWHJjcTBKMFUrRThxMlp4aWRoVERLYVMwVkduV3Y0d0s3WWx5eFBzWjZsSWpjM0ZpYi95QUwiLCJtYWMiOiJjYjEzNzI1ZTkyMDdjMThmMTUzYzc0M2VmMTgwNGQ3NDBhY2Y1NmVlN2E3ZDE2MWJlNWJlYmYwZGMxYTYyYzkyIiwidGFnIjoiIn0%3D; expires=Mon, 28 Dec 2026 10:53:16 GMT; Max-Age=2592000; path=/; secure; httponly; samesite=lax
+set-cookie: visitor_id=eyJpdiI6IjViaUVGWXZMdUdpNGZSMU5wajlIZ2c9PSIsInZhbHVlIjoibGJNRS9HZ052TFNDTlMxOEVXQWxDRWZqdGhESDFXWHNKbWgzS21SUUJpOFVrTTlxTFBwdlhPS3NpQUJqSUU4cVdyVE52RElXemFnQXJjVVRMREQ2MGpkRzI3U2lFTC9ZcFdKcUJKRUhDb2s9IiwibWFjIjoiMWE5YzU5ZmM0YTYwYjMxZTZmYTI0OTJmNDU5OWYxZGRlODc5YTllZjA2MjJmZTc5NDNjZDA2Y2YzMmNkOTdkMiIsInRhZyI6IiJ9; expires=Sun, 02 Jan 2028 10:53:16 GMT; Max-Age=34560000; path=/; secure; httponly; samesite=lax
+x-frame-options: SAMEORIGIN
+x-xss-protection: 1; mode=block
+x-content-type-options: nosniff
+referrer-policy: strict-origin-when-cross-origin
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+cf-cache-status: DYNAMIC
+strict-transport-security: max-age=0; includeSubDomains
+speculation-rules: "/cdn-cgi/speculation"
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=l8LfhLWGt6EaNovUPCF3N6W2ckssEeoqIS%2BQs%2FwZwUKY6h0TJ5E8W5tDa6blA4jLMogMzfdPcZyA2UMbB4x3xVEpSwJ1hlY0hVQphs9kCdEvHqUxfhrvBau9SAPKiF0%3D"}]}
+cf-ray: a618d3f1be5e61ad-ORD
+alt-svc: h3=":443"; ma=86400
+

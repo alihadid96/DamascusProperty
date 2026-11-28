@@ -1,0 +1,18 @@
+HTTP/2 200 
+date: Sat, 28 Nov 2026 10:53:25 GMT
+content-type: text/html; charset=utf-8
+server: cloudflare
+cache-control: private, no-store, max-age=0
+expires: 0
+pragma: no-cache
+set-cookie: .AspNetCore.Antiforgery.RtGCWVXC8-4=CfDJ8AWANDcUDjxNmcMWeo6OtBjQ3_YrtgZNZGQii5BGeD1-4tGgTqanjfvxcOec8Nk5Y9RciFlCMR-wbs-RzT3AiETq72SmtCJJkq1IqX1dWEVFvyg0HtTWUJ8VGWD0V_wzGOI4cERDpSTVwZbKwHSsaBM; path=/; samesite=strict; httponly
+strict-transport-security: max-age=2592000; includeSubDomains; preload
+request-context: appId=
+x-frame-options: SAMEORIGIN
+cf-cache-status: DYNAMIC
+x-content-type-options: nosniff
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=4KbSOL9zNL9TUSEWQdxTQDECXNs22c2Io%2FbN6tjSAI1j8VmtL1SwSYn4h3Dl8Z5cjvSwqt4BsAdQjWm3s0gaUoWCBhQd2fI92x5tONHc4KokL2NCsnX83FB6U0VLqCP9PIm7qoho"}]}
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+cf-ray: a618d428acc85624-ORD
+alt-svc: h3=":443"; ma=86400
+

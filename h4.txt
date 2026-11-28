@@ -1,0 +1,21 @@
+HTTP/2 200 
+date: Sat, 28 Nov 2026 10:53:19 GMT
+content-type: text/html; charset=utf-8
+server: nginx
+x-powered-by: Next.js
+content-security-policy: frame-ancestors 'self' https://*.opensooq.com https://*.sooqtest.com https://*.sooqdev.com https://*.sooqdev1.com https://*.sooqdev2.com https://*.sooqdev3.com
+x-content-type-options: nosniff
+referrer-policy: strict-origin-when-cross-origin
+x-os-build: build=ZHY9yIZ_2Ih0SJDZkICxJ; commit=751162853f346c48957b797e63d45b7797facd45
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, User-Agent, Accept-Encoding
+set-cookie: NEXT_LOCALE=ar; Path=/; Expires=Sun, 28 Nov 2027 10:53:19 GMT; Max-Age=31536000; Domain=.opensooq.com; SameSite=lax
+set-cookie: ecountry=sy; Path=/; Expires=Sun, 28 Nov 2027 10:53:19 GMT; Max-Age=31536000; Domain=.opensooq.com; SameSite=lax
+set-cookie: source=desktop; Path=/; Expires=Sun, 28 Nov 2027 10:53:19 GMT; Max-Age=31536000; Domain=.opensooq.com; SameSite=lax
+x-current-path: /ar/search/290204786
+x-request-uri: https://sy.opensooq.com/ar/search/290204786
+link: </fonts/vazirmatn/v1.woff2>; rel=preload; as="font"; crossorigin="anonymous"; type="font/woff2", <https://opensooq-imagesv2.os-cdn.com/previews/1024x0/60/af/60af827c4defa07128394552d895cd0d70cfbd74263454ac9c3d8301f611e08d.jpg.webp>; rel=preload; as="image"; fetchpriority="high", <https://opensooqui2.os-cdn.com/prod/public/images/osLogo/osLogo.svg>; rel=preload; as="image"; fetchpriority="auto"
+cache-control: public, s-maxage=60, stale-while-revalidate=300
+x-backend-server: 127.0.0.1:3005
+strict-transport-security: max-age=31536000; includeSubdomains; preload
+access-control-allow-headers: abBucket
+

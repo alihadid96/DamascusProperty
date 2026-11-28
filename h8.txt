@@ -1,0 +1,15 @@
+HTTP/1.1 200 OK
+Server: nginx/1.24.0 (Ubuntu)
+Date: Sat, 28 Nov 2026 10:53:23 GMT
+Content-Type: text/html; charset=utf-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+Vary: Accept-Encoding
+Cache-Control: no-cache, no-store
+Pragma: no-cache
+Set-Cookie: .AspNetCore.Antiforgery.VQ-DQjj_SUg=CfDJ8AZWrg5C0-pMjX3qNZhU9CFyh56ABQFP4wJoTcUyPSEMBC9NCIF2XmN8B7hTiUwgudbiLdplBAJgtHsrOgXDjxJhm7DjNWRRUz1ZvsIof7oKHmt7fpiRl1K5zBUfQVDxGyplK1rDkHSzA2AOI_WIzN0; path=/; samesite=strict; httponly
+Strict-Transport-Security: max-age=2592000
+Content-Security-Policy: frame-ancestors 'self'
+blazor-enhanced-nav: allow
+X-Frame-Options: SAMEORIGIN
+

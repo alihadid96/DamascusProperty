@@ -1,0 +1,28 @@
+# ==============================
+# AI / LLM Crawlers - BLOCKED
+# ==============================
+# ==============================
+# Normal Search Engines
+# ==============================
+
+User-agent: *
+Disallow: /login
+Disallow: /add-service
+Disallow: /my-agents/
+Disallow: /my-properties/
+Disallow: /notifications
+Disallow: /reports
+Disallow: /404
+Disallow: /401
+Disallow: /500
+Disallow: /*?page=
+Disallow: /*?*&page=
+
+Allow: /
+
+
+# ==============================
+# Site Information
+# ==============================
+Sitemap: https://www.syria-prime.com/sitemap.xml
+Sitemap: https://www.syria-prime.com/sitemap.xml

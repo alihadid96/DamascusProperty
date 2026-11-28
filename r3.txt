@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /account/
+Disallow: /dashboard/
+Disallow: /offline
+Disallow: /filters
+Allow: /$    # للسماح بالصفحة الرئيسية
+Sitemap: https://doushesh.com/sitemaps/sitemap.xml
