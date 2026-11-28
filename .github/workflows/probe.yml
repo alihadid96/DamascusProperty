@@ -2,20 +2,19 @@ name: Probe site
 # Admin/dev tool: fetches pages (and their robots.txt) into the `probe` branch so
 # connector selectors can be written against the real HTML.
 on:
+  push:
+    branches: [ main ]
+    paths: [ "tools/probe-urls.txt" ]
   workflow_dispatch:
-    inputs:
-      urls:
-        description: "space-separated URLs"
-        required: true
 permissions:
   contents: write
 jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - env:
-          URLS: ${{ inputs.urls }}
-        run: |
+      - uses: actions/checkout@v4
+      - run: |
+          URLS=$(grep -v '^#' tools/probe-urls.txt | tr '\n' ' ')
           mkdir out && cd out
           i=0
           for u in $URLS; do
