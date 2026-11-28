@@ -143,6 +143,8 @@ def score(a, b):
     conf = max(0.0, min(1.0, s))
     if hard:
         conf = min(conf, AUTO - 0.06)
+    if "neighborhood" in hard or "type" in hard or "offer_number" in hard or len(hard) >= 2:
+        conf = min(conf, CANDIDATE - 0.1)     # contradicting on these is not worth an admin's time
     if not strong:
         # without matching photos or an identical description an automatic link needs everything to agree
         everything = all(x in why for x in ("same_area", "same_neighborhood")) and "same_contact" in why and \

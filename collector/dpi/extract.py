@@ -612,7 +612,9 @@ def extract(raw, src: dict, geo, now: datetime):
     return {k: v for k, v in ad.items() if v not in (None, [], "")}, ("no_location" if unlocated else None)
 
 
-OFFER_RX = re.compile(r"(?:العرض|عرض|الاعلان|الإعلان|اعلان|إعلان|كود|الكود|ref|code)\s*(?:رقم|no\.?|#|number)?\s*[:(\[#\s]*\s*(\d{2,7})\b", re.I)
+OFFER_RX = re.compile(
+    r"(?:(?:العرض|عرض|الاعلان|الإعلان|اعلان|إعلان)\s*(?:رقم|no\.?|#)|رقم\s*(?:العرض|الاعلان|الإعلان|اعلان|إعلان)|(?:كود|الكود|ref|code)\s*(?:رقم|no\.?|#)?)"
+    r"\s*[:(\[#]?\s*(\d{2,7})(?!\d)", re.I)
 
 
 def offer_no(text: str):

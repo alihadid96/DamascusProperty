@@ -243,6 +243,11 @@ def relocate(ads, geo, sources):
     for a in ads.values():
         if isinstance(a.get("furnished"), bool):          # records written before v2 of the extractor
             a["furnished"] = "yes" if a["furnished"] else "no"
+        no = extract.offer_no((a.get("title") or "") + "\n" + (a.get("text") or ""))
+        if no:
+            a["offer_no"] = no
+        else:
+            a.pop("offer_no", None)
         if a.get("admin_fields") and "gov" in a["admin_fields"]:
             continue
         r = geo.resolve(a.get("text") or "", a.get("title") or "", a.get("loc_text") or "", region.get(a["source"]))
